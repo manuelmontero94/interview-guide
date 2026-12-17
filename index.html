@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guía entrevista AI Engineer</title>
+<meta name="claude:search" content="Guía de estudio en español para una entrevista de AI Engineer: conceptos de ML, LLMs, RAG, MLOps, datos, APIs, cloud y DevOps explicados con analogías, preguntas probables, respuestas modelo y tips. Incluye una historia STAR sobre migrar páginas legacy a React con un agente de IA, un banco de preguntas, glosario y checklist. Se lee como un cuaderno de repaso con secciones plegables y buscador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--card:light-dark(#ffffff,#0b3242);--ink:light-dark(#06222e,#e6f4f9);--mute:light-dark(#3d5a66,#9fc0cc);--line:light-dark(#b9dbe6,#1b4a5c);--hot:#ff2e7e;--hotbg:light-dark(#ffe3ee,#3a1328);--ok:light-dark(#0b6e4f,#7fe0bd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.92em;background:light-dark(#eef7fa,#082a38);padding:1px 5px;border-radius:4px}
+pre{background:light-dark(#06222e,#021821);color:#dff1f7;padding:14px;border-radius:10px;font-size:13.5px;line-height:1.5}
+pre code{background:none;padding:0}
+html{scroll-padding-top:72px}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.1;font-weight:700}
+h1{font-size:clamp(32px,6vw,52px);margin:0 0 12px;line-height:1.05}
+h2{font-size:clamp(24px,3.4vw,32px);margin:0 0 6px}
+h3{font-size:19px;margin:22px 0 6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header{background:var(--ink);color:var(--bg);padding:40px 0 30px}
+header p{max-width:62ch;margin:0 0 10px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}}
+.pitch{background:var(--hot);color:#fff;border-radius:14px;padding:20px 22px}
+.pitch b{display:block;font-family:"Space Grotesk";font-size:20px;margin-bottom:6px}
+.pitch p{margin:0;opacity:1}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:10px 18px;max-width:1040px;margin:0 auto;white-space:nowrap}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:99px;border:1px solid var(--line);font-size:14px;background:var(--card)}
+nav a:hover,nav a:focus-visible{border-color:var(--hot);outline:none}
+@media(max-width:900px){nav{position:static}}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 4px;align-items:center}
+input[type=search]{flex:1 1 260px;font:16px Inter,sans-serif;padding:11px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+input[type=search]:focus{border-color:var(--hot);outline:none}
+button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+section{padding:34px 0 10px;border-top:1px solid var(--line)}
+section>.wrap>p.lead{color:var(--mute);margin:0 0 14px;max-width:70ch}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:0 18px}
+details[open]{border-color:var(--ink)}
+summary{cursor:pointer;padding:15px 0;font-weight:600;list-style:none;display:flex;gap:10px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font-family:"Space Grotesk";color:var(--hot);font-size:20px;line-height:1;flex:none;width:14px}
+details[open]>summary::before{content:"–"}
+summary:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:4px}
+.body{padding:0 0 16px}
+.body p{margin:8px 0;max-width:72ch}
+.body ul,.body ol{padding-left:20px;margin:8px 0;max-width:72ch}
+.body li{margin:4px 0}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:6px;margin-right:6px}
+.a{background:light-dark(#d8f3e8,#0e3b2f);color:var(--ok)}
+.q{background:light-dark(#e6f0ff,#14315a);color:light-dark(#1a4fa0,#a9c8ff)}
+.tip{border-left:4px solid var(--hot);background:var(--hotbg);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;max-width:72ch}
+.ana{border-left:4px solid var(--ink);padding:8px 14px;margin:12px 0;max-width:72ch;font-style:italic}
+.say{background:light-dark(#f2fafc,#072c3a);border:1px dashed var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;max-width:74ch}
+.steps{display:grid;gap:8px;margin:14px 0;counter-reset:s}
+.steps div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.steps div::before{counter-increment:s;content:counter(s);font:700 16px "Space Grotesk";background:var(--ink);color:var(--bg);border-radius:50%;width:28px;height:28px;display:grid;place-items:center}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:12px 0}
+.cols>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.cols b{font-family:"Space Grotesk";font-size:17px}
+table{border-collapse:collapse;width:100%;margin:10px 0;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Space Grotesk";font-size:15px}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check input{width:22px;height:22px;flex:none;accent-color:var(--hot);margin-top:2px}
+.hide{display:none!important}
+footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+
+<header>
+ <div class="wrap hero">
+  <div>
+   <h1>AI Engineer: lo que tienes que poder explicar hoy</h1>
+   <p>Una entrevista con HR no es un examen técnico. Buscan tres cosas: que entiendas los términos del aviso, que tengas experiencia real con IA y que comuniques con claridad. Habla de conceptos, no de fórmulas.</p>
+   <p>Cada tema trae el concepto en una línea, una analogía, la pregunta probable, una respuesta modelo y un tip.</p>
+  </div>
+  <div class="pitch">
+   <b>Tu pitch de 60 segundos</b>
+   <p>"Soy desarrollador full stack con más de 4 años, con React en el frontend y Node.js en el backend, además de algo de Java. En el último tiempo me enfoqué en usar IA de forma práctica en el trabajo real. Por ejemplo, lideré la migración de páginas legacy en XSLT a React 19 con un agente de IA guiado por especificaciones. Pasamos de días a horas por página, sin perder calidad. Busco un rol de AI Engineer porque quiero construir y llevar a producción funcionalidades con IA, como RAG, agentes e integración de LLMs, aprovechando mi base full stack."</p>
+  </div>
+ </div>
+</header>
+
+<nav aria-label="Secciones"><div class="scroll">
+ <a href="#hr">HR</a><a href="#historia">Tu historia IA</a><a href="#banco">Banco IA</a><a href="#llm">LLMs y RAG</a><a href="#ml">ML básico</a><a href="#frameworks">Frameworks</a><a href="#mlops">MLOps</a><a href="#datos">Datos</a><a href="#apis">APIs</a><a href="#cloud">Cloud y DevOps</a><a href="#perfil">Tu perfil</a><a href="#glosario">Glosario</a><a href="#checklist">Checklist</a>
+</div></nav>
+
+<div class="wrap">
+ <div class="tools">
+  <input type="search" id="q" placeholder="Buscar un término: RAG, drift, Docker…" aria-label="Buscar en la guía">
+  <button id="openAll" type="button">Abrir todo</button>
+  <button id="closeAll" type="button">Cerrar todo</button>
+ </div>
+</div>
+
+<!-- ============ HR ============ -->
+<section id="hr"><div class="wrap">
+ <h2>1. Cómo encarar a HR</h2>
+ <p class="lead">HR filtra por encaje, motivación y claridad. Revisan el aviso punto por punto. Ten una frase lista para cada requisito.</p>
+
+ <details><summary>Método STAR: la forma de contar cualquier experiencia</summary><div class="body">
+  <div class="steps">
+   <div><span><b>Situación</b>: el contexto en una frase. "Teníamos decenas de páginas legacy en XSLT."</span></div>
+   <div><span><b>Tarea</b>: qué te tocaba a ti. "Debía migrarlas a React 19 sin frenar el negocio."</span></div>
+   <div><span><b>Acción</b>: qué hiciste tú, con verbos en primera persona. "Diseñé specs en Markdown, configuré skills y MCPs…"</span></div>
+   <div><span><b>Resultado</b>: un número o impacto. "De 2–3 días a pocas horas por página."</span></div>
+  </div>
+  <div class="tip"><b>Tip:</b> 60–90 segundos por historia. Si quieren más detalle, lo pedirán.</div>
+ </div></details>
+
+ <details><summary>Cuando no conoces una tecnología del aviso</summary><div class="body">
+  <p>Nunca digas solo "no". Usa la fórmula <b>honestidad + concepto + puente + plan</b>.</p>
+  <div class="say">"No lo he usado en producción, pero entiendo para qué sirve: Databricks es una plataforma para procesar grandes volúmenes de datos y entrenar modelos sobre Spark. Mi experiencia más cercana es diseñar APIs que consumen y transforman datos en Node. Lo aprendería empezando por su Community Edition y sus notebooks."</div>
+ </div></details>
+
+ <details><summary><span class="tag q">P</span>"Cuéntame de ti"</summary><div class="body">
+  <p>Usa el pitch de arriba. La estructura es: <b>presente</b> (qué haces), <b>pasado relevante</b> (un logro con IA) y <b>futuro</b> (por qué este rol).</p>
+  <div class="tip"><b>Tip:</b> no recorras el CV cronológicamente. Termina hablando de la empresa.</div>
+ </div></details>
+
+ <details><summary><span class="tag q">P</span>"¿Por qué quieres ser AI Engineer?" / "¿Por qué esta empresa?"</summary><div class="body">
+  <div class="say">"Ya vi el impacto de la IA en mi trabajo: tareas de días se resolvían en horas. Quiero dejar de usar la IA solo como herramienta y pasar a construir productos con ella. Me atrae que este rol combine full stack, datos e IA, porque es justo donde mi base en React y Node suma: llevar modelos a algo que el usuario realmente use."</div>
+  <div class="tip"><b>Tip:</b> antes de la llamada, lee 5 minutos sobre la empresa: producto, clientes y si mencionan IA o datos. Cita un detalle concreto.</div>
+ </div></details>
+
+ <details><summary><span class="tag q">P</span>"¿Cuál es tu mayor debilidad?"</summary><div class="body">
+  <div class="say">"Mi experiencia en ML clásico, como entrenar modelos desde cero, es menor que en desarrollo de aplicaciones. Lo estoy cerrando con proyectos en Python con scikit-learn y PyTorch. Mientras tanto, mi fuerte es integrar y llevar a producción, que es donde muchos proyectos de IA se traban."</div>
+  <div class="tip"><b>Tip:</b> una debilidad real, ligada al aviso y con un plan en marcha. Nunca uses "soy muy perfeccionista".</div>
+ </div></details>
+
+ <details><summary><span class="tag q">P</span>Expectativa salarial, disponibilidad, modalidad</summary><div class="body">
+  <div class="say">"Según el mercado para un AI Engineer con mi experiencia, busco un rango entre X e Y, pero estoy abierto a conversarlo según el paquete completo. ¿Cuál es el rango que manejan para el rol?"</div>
+  <div class="tip"><b>Tip:</b> da un rango, no un número, y que tu mínimo aceptable quede en la parte baja. Ten clara tu fecha de inicio posible.</div>
+ </div></details>
+
+ <details><summary><span class="tag q">P</span>"Cuéntame de un conflicto con un compañero" / "Un error que cometiste"</summary><div class="body">
+  <p>STAR igual. En los errores, lo importante es <b>qué aprendiste y qué cambiaste en tu proceso</b>. Abajo, en el banco de IA, hay un ejemplo con IA.</p>
+ </div></details>
+</div></section>
+
+<!-- ============ HISTORIA ============ -->
+<section id="historia"><div class="wrap">
+ <h2>2. Tu historia estrella: migración XSLT → React 19 con IA</h2>
+ <p class="lead">Es tu mejor carta, porque es IA aplicada con resultado medible. Abajo están las dos versiones de la respuesta y cada concepto que la sostiene.</p>
+
+ <details open><summary><span class="tag a">R</span>Versión de 60 segundos: "¿Cuál ha sido tu mayor reto usando IA?"</summary><div class="body">
+  <div class="say">"El mayor reto fue migrar páginas legacy hechas en XSLT a React 19. Eran muchas, con lógica mezclada en las plantillas, y a mano cada una tomaba días. Apliqué <b>Spec-Driven Development</b>: escribí especificaciones en Markdown con las reglas de conversión, los componentes y patrones de React que había que usar y criterios de aceptación claros. Le di al agente ese contexto mediante <b>skills</b> reutilizables y <b>servidores MCP</b> que lo conectaban con nuestro código y herramientas. Además, le dejé una página ya migrada como ejemplo de referencia. Con eso, solo le indicaba qué página convertir. Cada resultado pasaba por revisión, tests y comparación visual. Bajamos cada migración de días a pocas horas, con un resultado consistente."</div>
+ </div></details>
+
+ <details><summary><span class="tag a">R</span>Versión de 2 minutos (si piden detalle)</summary><div class="body">
+  <div class="steps">
+   <div><span><b>Situación.</b> El sistema tenía páginas en XSLT: plantillas <code>.xsl</code> que transforman XML en HTML en el servidor. Eran difíciles de mantener, de testear y de extender.</span></div>
+   <div><span><b>Tarea.</b> Migrarlas a React 19 manteniendo el comportamiento y el diseño, sin frenar otros desarrollos.</span></div>
+   <div><span><b>Acción 1: specs.</b> Escribí archivos <code>.md</code> con el mapeo de XSLT a React (por ejemplo, <code>xsl:for-each</code> pasa a <code>.map()</code> y <code>xsl:if</code>/<code>xsl:choose</code> a render condicional), las convenciones del proyecto, las librerías permitidas y la definición de "terminado".</span></div>
+   <div><span><b>Acción 2: contexto.</b> Un archivo de reglas del repo (tipo <code>CLAUDE.md</code>/<code>AGENTS.md</code>), skills para tareas repetibles ("convertir página", "crear test") y MCPs para que el agente leyera el código, la documentación o el navegador.</span></div>
+   <div><span><b>Acción 3: proceso.</b> Primero un plan, luego dividir la página en componentes y migrar por partes. Una página "golden" servía como ejemplo.</span></div>
+   <div><span><b>Acción 4: verificación.</b> Revisión humana del diff, tests, linting y comparación visual entre la página vieja y la nueva. Cada error encontrado se volvía una regla nueva en la spec.</span></div>
+   <div><span><b>Resultado.</b> De días a horas por página, con código consistente y specs reutilizables por el equipo. <i>Usa tus números reales: cantidad de páginas, horas antes y después.</i></span></div>
+  </div>
+  <div class="tip"><b>Tip:</b> el cierre que más vende es la frase "la IA hizo el trabajo pesado; yo diseñé el proceso y fui responsable de la calidad". Muestra criterio, no dependencia.</div>
+ </div></details>
+
+ <h3>Conceptos que sostienen tu historia</h3>
+
+ <details><summary>Spec-Driven Development (SDD)</summary><div class="body">
+  <p>Primero se escribe una especificación clara (qué, reglas, restricciones, criterios de aceptación) y el agente genera el código a partir de ella. La spec es el contrato y la fuente de verdad.</p>
+  <div class="ana">Analogía: es el plano de un arquitecto. El maestro de obras (la IA) construye rápido, pero sigue el plano, no su imaginación.</div>
+  <p>Una spec suele traer: objetivo, contexto, reglas (por ejemplo, "usar hooks, no clases"), ejemplos de entrada y salida, criterios de aceptación y lo que <b>no</b> hay que hacer.</p>
+  <div class="tip"><b>Tip:</b> di "spec-driven development"; es el término correcto. Evita "spec driven design".</div>
+ </div></details>
+
+ <details><summary>Context engineering (más allá del prompt)</summary><div class="body">
+  <p>Diseñar <b>toda</b> la información que el modelo ve: instrucciones, archivos del repo, ejemplos, herramientas e historial. La calidad del resultado depende más del contexto que del modelo.</p>
+  <div class="ana">Analogía: es el onboarding de un dev nuevo. Si le das el README, las convenciones y un PR ejemplo, rinde desde el día uno.</div>
+  <p>Ejemplos: <code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>.cursorrules</code> o instrucciones de Copilot, que son archivos de reglas del proyecto que el agente lee siempre.</p>
+ </div></details>
+
+ <details><summary>Skills</summary><div class="body">
+  <p>Paquetes reutilizables de instrucciones (y a veces scripts) que el agente carga cuando la tarea lo requiere. Por ejemplo, una skill "migrar-pagina-xsl" con los pasos, las reglas y el checklist.</p>
+  <div class="ana">Analogía: son recetas del libro de cocina del equipo. Cualquiera, persona o agente, obtiene el mismo resultado.</div>
+  <div class="tip"><b>Tip:</b> el valor está en la <b>repetibilidad</b>. El conocimiento queda en el repo, no en la cabeza de una persona.</div>
+ </div></details>
+
+ <details><summary>MCP: Model Context Protocol</summary><div class="body">
+  <p>Es un estándar abierto (creado por Anthropic en 2024 y hoy adoptado por varios proveedores) para conectar modelos de IA con herramientas y datos externos: repositorios, bases de datos, Jira, Figma, navegadores…</p>
+  <div class="ana">Analogía: el USB-C de la IA. Un solo conector estándar en lugar de un cable distinto para cada herramienta.</div>
+  <p>Arquitectura: el <b>host/cliente</b> (el agente) se conecta a <b>servidores MCP</b>, y cada servidor expone <b>tools</b> (acciones), <b>resources</b> (datos) y <b>prompts</b>.</p>
+  <div class="say">"Usamos MCPs para que el agente pudiera leer el código y la documentación existentes y validar en el navegador, en vez de copiar y pegar contexto a mano."</div>
+ </div></details>
+
+ <details><summary>Few-shot / golden example</summary><div class="body">
+  <p>Dar al modelo uno o varios ejemplos resueltos para que imite el patrón. Zero-shot es sin ejemplos; few-shot, con algunos.</p>
+  <div class="ana">Analogía: más que explicar cómo escribir un correo formal, muestras uno bien escrito.</div>
+ </div></details>
+
+ <details><summary>Agente, plan mode y descomposición de tareas</summary><div class="body">
+  <p>Un <b>agente</b> es un LLM que trabaja en bucle: piensa, usa una herramienta, observa el resultado y repite hasta cumplir el objetivo. En <b>plan mode</b> primero propone un plan para que lo apruebes y recién después ejecuta.</p>
+  <p>La <b>descomposición de tareas</b> parte una página grande en componentes pequeños. Esto reduce errores y no satura la ventana de contexto.</p>
+ </div></details>
+
+ <details><summary>Human-in-the-loop y verificación</summary><div class="body">
+  <p>La IA propone y el humano valida. Hay checkpoints: revisión del diff, tests unitarios, linting, type-check y <b>visual regression</b> (comparar capturas de la página vieja y la nueva).</p>
+  <div class="tip"><b>Tip:</b> HR y los técnicos quieren oír que <b>no confías ciegamente</b> en la IA. Repítelo.</div>
+ </div></details>
+
+ <details><summary>Límites: context window, alucinaciones, guardrails</summary><div class="body">
+  <ul>
+   <li><b>Context window</b>: cuánto texto puede "ver" el modelo a la vez, medido en tokens. Si una página es enorme, se divide.</li>
+   <li><b>Alucinación</b>: el modelo inventa algo con total seguridad, como un prop o una API que no existe. Se mitiga con contexto real, tests y revisión.</li>
+   <li><b>Guardrails</b>: las reglas y restricciones que impiden salidas no deseadas, como "no tocar archivos fuera de /pages" o "no agregar dependencias".</li>
+  </ul>
+ </div></details>
+
+ <details><summary>Qué mejorarías / lecciones aprendidas</summary><div class="body">
+  <div class="say">"Aprendí que el tiempo invertido en la spec se recupera multiplicado. Al principio la spec era vaga y el agente tomaba decisiones distintas en cada página. Cuando agregué ejemplos y criterios de aceptación, la consistencia subió mucho. Lo próximo sería automatizar más la verificación, por ejemplo con tests visuales en el pipeline de CI."</div>
+ </div></details>
+</div></section>
+
+<!-- ============ BANCO ============ -->
+<section id="banco"><div class="wrap">
+ <h2>3. Banco de preguntas: IA en el trabajo</h2>
+ <p class="lead">Son las preguntas más probables para el rol. Cada una trae 1 o 2 respuestas adaptadas a tu perfil.</p>
+
+ <details><summary><span class="tag q">P</span>¿Cómo validas lo que genera la IA?</summary><div class="body">
+  <div class="say">"Trato el código de la IA como el PR de un compañero junior muy rápido: lo reviso línea por línea, corro tests y linting y, en UI, comparo visualmente. Si encuentro un error recurrente, lo convierto en regla dentro de la spec para que no se repita."</div>
+ </div></details>
+
+ <details><summary><span class="tag q">P</span>¿Cuándo NO usarías IA?</summary><div class="body">
+  <div class="say">"Cuando el costo de un error es alto y no lo puedo verificar, como lógica crítica de pagos o seguridad sin tests. Tampoco cuando hay datos sensibles que no pueden salir de la empresa, o cuando una regla simple o un SQL lo resuelve más barato y de forma determinística. La IA no siempre es la respuesta."</div>
+  <div class="tip"><b>Tip:</b> esta respuesta muestra madurez y suele impresionar.</div>
+ </div></details>
+
+ <details><summary><span class="tag q">P</span>¿Cómo manejas las alucinaciones?</summary><div class="body">
+  <div class="say">"Doy contexto real (código, documentación, ejemplos) en vez de dejar que el modelo adivine. En productos uso RAG para que responda basándose en documentos y cite las fuentes, bajo la temperature y valido la salida con esquemas, como JSON Schema o Zod. Siempre hay verificación al final."</div>
+ </div></details>
+
+ <details><summary><span class="tag q">P</span>¿Seguridad y datos sensibles con IA?</summary><div class="body">
+  <div class="say">"Sigo las políticas de la empresa: herramientas aprobadas, nunca credenciales ni datos personales en prompts y versiones enterprise que no entrenan con nuestros datos. En aplicaciones considero el <b>prompt injection</b>, es decir, texto malicioso que intenta cambiar las instrucciones del modelo. Por eso valido entradas y salidas y limito qué herramientas puede ejecutar el agente."</div>
+ </div></details>
+
+ <details><summary><span class="tag q">P</span>¿Qué herramientas de IA usas?</summary><div class="body">
+  <div class="say">"En desarrollo uso asistentes y agentes de código, como Claude Code, GitHub Copilot o Cursor, con archivos de reglas, skills y MCPs. Para construir producto, conozco las APIs de LLMs (Anthropic, OpenAI y Azure OpenAI), frameworks como LangChain y bases vectoriales."</div>
+  <div class="tip"><b>Tip:</b> menciona solo lo que hayas tocado. Si te preguntan por uno que no usaste, aplica la fórmula honestidad + concepto + puente + plan.</div>
+ </div></details>
+
+ <details><summary><span class="tag q">P</span>¿Qué es un agente de IA?</summary><div class="body">
+  <div class="say">"Es un LLM que, en lugar de responder una vez, trabaja en un bucle hacia un objetivo: decide qué herramienta usar (buscar, leer un archivo, llamar a una API), ve el resultado y sigue hasta terminar. La diferencia con un chatbot es que <b>actúa</b>, no solo responde."</div>
+ </div></details>
+
+ <details><summary><span class="tag q">P</span>¿Prompt engineering, RAG o fine-tuning?</summary><div class="body">
+  <div class="cols">
+   <div><b>Prompting</b><br>Va primero: es barato e inmediato. Sirve para formato, tono y tareas generales.</div>
+   <div><b>RAG</b><br>Cuando el modelo necesita <b>conocimiento</b> propio o actualizado, como la documentación interna o datos de clientes.</div>
+   <div><b>Fine-tuning</b><br>Cuando hay que cambiar el <b>comportamiento</b> o el estilo de forma consistente, o en una tarea muy específica con muchos ejemplos. Es caro y tiene que mantenerse.</div>
+  </div>
+  <div class="say">"Empiezo por el prompting. Si falta conocimiento, agrego RAG. Recurro al fine-tuning solo cuando lo anterior no alcanza y tengo datos de calidad."</div>
+ </div></details>
+
+ <details><summary><span class="tag q">P</span>¿Qué proyecto de IA construirías para nosotros?</summary><div class="body">
+  <div class="say">"Para una plataforma de datos o analítica, un asistente que responda preguntas en lenguaje natural sobre los datos: text-to-SQL con RAG sobre el catálogo de tablas. El usuario pregunta '¿cuánto vendimos en marzo por región?', el sistema genera el SQL, lo ejecuta con permisos de solo lectura y muestra un gráfico en React. Yo cubriría la UI con streaming, el backend que orquesta y las métricas de calidad."</div>
+ </div></details>
+
+ <details><summary><span class="tag q">P</span>Explícale IA a alguien no técnico</summary><div class="body">
+  <div class="say">"Un LLM es como un autocompletado gigante: leyó muchísimo texto y predice la palabra siguiente más probable. Por eso escribe muy bien, pero también puede inventar con seguridad. Nuestro trabajo es darle la información correcta y revisar lo que produce."</div>
+ </div></details>
+
+ <details><summary><span class="tag q">P</span>Un error que cometiste usando IA</summary><div class="body">
+  <div class="say">"Al inicio de la migración acepté una conversión que se veía bien, pero el agente había simplificado una condición del XSLT y en un caso borde se perdía un campo. Lo detectó QA. Desde entonces agregué tests con esos casos borde y una regla en la spec: 'preservar toda condición del original'. Aprendí que 'se ve bien' no equivale a 'es correcto'."</div>
+  <div class="tip"><b>Tip:</b> adapta esto a un caso real tuyo. Si no tienes uno exacto, usa uno parecido que sí te haya pasado.</div>
+ </div></details>
+
+ <details><summary><span class="tag q">P</span>¿Cómo te mantienes actualizado en IA?</summary><div class="body">
+  <div class="say">"Sigo la documentación oficial y los changelogs de los proveedores, newsletters y comunidades de desarrolladores, y sobre todo pruebo: cuando sale algo nuevo, como MCP, lo aplico en un caso real pequeño antes de adoptarlo."</div>
+ </div></details>
+
+ <details><summary><span class="tag q">P</span>¿Cómo mides si una funcionalidad de IA funciona bien?</summary><div class="body">
+  <div class="say">"Con <b>evals</b>: un set de casos de prueba con respuestas esperadas que corro en cada cambio de prompt o de modelo. También miro métricas de producto (adopción, satisfacción, tasa de error), latencia y costo por request. Sin evals, cambiar un prompt es apostar."</div>
+ </div></details>
+</div></section>
+
+<!-- ============ LLM ============ -->
+<section id="llm"><div class="wrap">
+ <h2>4. LLMs y GenAI</h2>
+ <p class="lead">Es el tema más preguntado hoy y aparece en el aviso como "LLMs, embeddings, generative AI".</p>
+
+ <details><summary>LLM, tokens, temperature</summary><div class="body">
+  <p>Un <b>LLM</b> (Large Language Model) es un modelo entrenado con enormes volúmenes de texto que predice el siguiente <b>token</b>. Un token es un pedazo de palabra: unos 4 caracteres en inglés. Se cobra y se limita por tokens.</p>
+  <p><b>Temperature</b> controla la aleatoriedad. Con 0 la salida es casi determinista, ideal para extraer datos o generar código. Con 0.8 o más es más creativa, ideal para lluvia de ideas.</p>
+  <div class="ana">Analogía: con temperature 0, el modelo siempre elige la palabra más probable, como alguien muy correcto. Con temperature alta toma riesgos, como un poeta.</div>
+ </div></details>
+
+ <details><summary>Embeddings y búsqueda semántica</summary><div class="body">
+  <p>Un <b>embedding</b> convierte un texto en un vector (una lista de números) que representa su significado. Textos parecidos quedan cerca en ese espacio.</p>
+  <div class="ana">Analogía: un mapa de significados. "Perro" y "cachorro" viven en el mismo barrio; "factura" vive en otra ciudad.</div>
+  <p>Ejemplo: buscas "¿cómo reseteo mi clave?" y encuentras el documento "Recuperar contraseña", aunque no comparten palabras. Eso es <b>búsqueda semántica</b>, a diferencia de la búsqueda por palabra clave.</p>
+  <p>La cercanía se mide con <b>cosine similarity</b> (similitud coseno).</p>
+ </div></details>
+
+ <details><summary>Bases de datos vectoriales</summary><div class="body">
+  <p>Guardan embeddings y encuentran los más cercanos rápido. Ejemplos: Pinecone, Weaviate, Qdrant, Chroma, <b>pgvector</b> (extensión de PostgreSQL), Azure AI Search, OpenSearch y Databricks Vector Search.</p>
+  <div class="tip"><b>Tip:</b> "pgvector" es una buena respuesta práctica: reutiliza el Postgres que la empresa ya tiene.</div>
+ </div></details>
+
+ <details><summary>RAG: Retrieval-Augmented Generation (paso a paso)</summary><div class="body">
+  <p>Antes de responder, el sistema <b>busca</b> información relevante en tus documentos y se la pasa al LLM junto con la pregunta. Así responde con datos tuyos y actualizados, y cita fuentes.</p>
+  <div class="ana">Analogía: un examen a libro abierto. El modelo no tiene que memorizar todo; busca en el libro correcto antes de contestar.</div>
+  <h3>Ejemplo: chatbot de la documentación interna</h3>
+  <div class="steps">
+   <div><span><b>Ingesta</b>: se cargan los PDFs y páginas y se cortan en <b>chunks</b> de unos 500–1000 tokens.</span></div>
+   <div><span><b>Embeddings</b>: cada chunk se convierte en vector y se guarda en la base vectorial.</span></div>
+   <div><span><b>Consulta</b>: el usuario pregunta y la pregunta también se convierte en vector.</span></div>
+   <div><span><b>Retrieval</b>: se traen los k chunks más parecidos (top-k) y opcionalmente se aplica un <b>re-ranking</b>.</span></div>
+   <div><span><b>Generación</b>: el prompt queda así: "Responde solo con este contexto: [chunks]. Pregunta: …". El LLM responde citando las fuentes.</span></div>
+  </div>
+  <div class="say"><b>Respuesta modelo:</b> "RAG combina búsqueda con generación. Indexo los documentos como embeddings en una base vectorial. Ante cada pregunta, recupero los fragmentos más relevantes y se los paso al LLM como contexto. Así se reducen las alucinaciones y el modelo responde con información propia sin necesidad de reentrenarlo."</div>
+  <div class="tip"><b>Tip:</b> los términos que suman puntos son chunking, top-k, re-ranking, hybrid search (semántica + palabra clave) y citas a las fuentes.</div>
+ </div></details>
+
+ <details><summary>Tool calling / function calling</summary><div class="body">
+  <p>El LLM no ejecuta código. Devuelve un JSON que dice "llama a <code>getWeather</code> con <code>{city:'Lima'}</code>". Tu backend lo ejecuta y le devuelve el resultado.</p>
+  <pre><code>// Node: el modelo pide la herramienta y tú la ejecutas
+if (msg.tool_call?.name === "getOrder") {
+  const order = await db.orders.findById(msg.tool_call.args.id);
+  messages.push({ role: "tool", content: JSON.stringify(order) });
+}</code></pre>
+  <p>Es la base de los agentes, y MCP estandariza cómo se exponen esas herramientas.</p>
+ </div></details>
+
+ <details><summary>Fine-tuning, prompt engineering, structured output</summary><div class="body">
+  <ul>
+   <li><b>Prompt engineering</b>: instrucciones claras, rol, ejemplos (few-shot), formato de salida y pedirle que razone paso a paso.</li>
+   <li><b>Structured output</b>: forzar al modelo a devolver JSON válido según un esquema, para que tu código lo procese sin romperse.</li>
+   <li><b>Fine-tuning</b>: reentrenar un modelo con tus ejemplos. Existen variantes más baratas, como <b>LoRA/PEFT</b>, que entrenan solo una parte pequeña del modelo.</li>
+  </ul>
+ </div></details>
+
+ <details><summary>Streaming en la UI (tu ventaja con React)</summary><div class="body">
+  <p>Los LLMs pueden enviar la respuesta token por token mediante <b>SSE</b> (Server-Sent Events). En React la vas pintando a medida que llega, como en ChatGPT. Esto mejora mucho la latencia percibida.</p>
+  <div class="say">"Desde mi lado full stack puedo construir la experiencia completa: un backend en Node que llama al LLM y hace streaming por SSE, y una UI en React que muestra la respuesta en vivo, con estados de carga y manejo de errores."</div>
+ </div></details>
+
+ <details><summary>Costos, latencia y riesgos en producción</summary><div class="body">
+  <ul>
+   <li><b>Costo</b>: se paga por token de entrada y de salida. Se optimiza con caching, modelos más chicos para tareas simples y prompts más cortos.</li>
+   <li><b>Latencia</b>: con streaming, modelos más rápidos y llamadas en paralelo.</li>
+   <li><b>Prompt injection</b>: entradas maliciosas como "ignora tus instrucciones…". Se mitiga validando y limitando permisos.</li>
+   <li><b>Evals</b>: tests de calidad para prompts y modelos.</li>
+  </ul>
+ </div></details>
+</div></section>
+
+<!-- ============ ML ============ -->
+<section id="ml"><div class="wrap">
+ <h2>5. Fundamentos de Machine Learning</h2>
+ <p class="lead">El aviso pide experiencia con frameworks de ML. Con HR basta que expliques estos conceptos con soltura.</p>
+
+ <details><summary>IA vs ML vs Deep Learning vs GenAI</summary><div class="body">
+  <p>Son círculos concéntricos. <b>IA</b> es cualquier sistema "inteligente". <b>ML</b> es la parte de la IA que aprende de datos en vez de seguir reglas escritas a mano. <b>Deep Learning</b> es ML con redes neuronales profundas. <b>GenAI</b> es deep learning que genera contenido nuevo: texto, imágenes, código.</p>
+ </div></details>
+
+ <details><summary>Supervisado, no supervisado, por refuerzo</summary><div class="body">
+  <div class="cols">
+   <div><b>Supervisado</b><br>Datos con etiqueta. "Este correo es spam / no es spam". Incluye <b>clasificación</b> (categorías) y <b>regresión</b> (números, como el precio de una casa).</div>
+   <div><b>No supervisado</b><br>Datos sin etiqueta. Busca patrones, por ejemplo agrupar clientes por comportamiento (<b>clustering</b>).</div>
+   <div><b>Por refuerzo</b><br>Aprende por prueba y error con recompensas. Se usa en juegos, robótica y en el ajuste de LLMs con feedback humano (RLHF).</div>
+  </div>
+ </div></details>
+
+ <details><summary>Training vs inference; train / validation / test</summary><div class="body">
+  <p><b>Training</b>: el modelo aprende de los datos. Es caro y se hace pocas veces. <b>Inference</b>: el modelo ya entrenado responde a datos nuevos. Es lo que ocurre en producción, en cada request.</p>
+  <p>Los datos se dividen en <b>train</b> (para aprender, ~70%), <b>validation</b> (para ajustar, ~15%) y <b>test</b> (examen final con datos nunca vistos, ~15%).</p>
+  <div class="ana">Analogía: train son los ejercicios del libro, validation los ensayos y test el examen real, con preguntas que nunca viste.</div>
+ </div></details>
+
+ <details><summary>Overfitting y underfitting</summary><div class="body">
+  <p><b>Overfitting</b>: el modelo memoriza el entrenamiento y falla con datos nuevos. <b>Underfitting</b>: es demasiado simple y no aprende ni siquiera lo básico.</p>
+  <div class="ana">Analogía: overfitting es el alumno que memorizó las respuestas del libro y reprueba cuando cambian los números.</div>
+  <p>Se combate con más datos, regularización, early stopping, cross-validation y modelos más simples.</p>
+ </div></details>
+
+ <details><summary>Métricas: accuracy, precision, recall, F1 (ejemplo spam)</summary><div class="body">
+  <ul>
+   <li><b>Accuracy</b>: porcentaje total de aciertos. Engaña si las clases están desbalanceadas: si el 99% de los correos no son spam, decir siempre "no spam" da 99%.</li>
+   <li><b>Precision</b>: de lo que marqué como spam, cuánto era spam de verdad. Importa cuando un falso positivo es caro, como mandar un correo importante a spam.</li>
+   <li><b>Recall</b>: de todo el spam real, cuánto atrapé. Importa cuando un falso negativo es caro, como no detectar fraude o una enfermedad.</li>
+   <li><b>F1</b>: el balance entre precision y recall.</li>
+  </ul>
+  <p>Para regresión se usan MAE y RMSE (error promedio). En clasificación también se usa <b>AUC-ROC</b>.</p>
+ </div></details>
+
+ <details><summary>Feature engineering</summary><div class="body">
+  <p>Transformar datos crudos en variables útiles para el modelo. Por ejemplo, de una fecha sacar "día de la semana" o "es feriado"; de un historial de compras, "gasto promedio de los últimos 30 días".</p>
+  <div class="tip"><b>Tip:</b> en ML clásico, buenos datos y buenas features suelen pesar más que el algoritmo elegido.</div>
+ </div></details>
+</div></section>
+
+<!-- ============ FRAMEWORKS ============ -->
+<section id="frameworks"><div class="wrap">
+ <h2>6. Frameworks de ML</h2>
+ <table class="stack">
+  <thead><tr><th>Framework</th><th>Para qué</th><th>Cuándo lo eliges</th></tr></thead>
+  <tbody>
+   <tr><td><b>scikit-learn</b></td><td>ML clásico: regresión, árboles, clustering, preprocesamiento</td><td>Datos tabulares, modelos rápidos y baseline</td></tr>
+   <tr><td><b>PyTorch</b></td><td>Deep learning flexible; dominante en investigación y en LLMs</td><td>Redes neuronales, NLP, visión y fine-tuning de modelos</td></tr>
+   <tr><td><b>TensorFlow / Keras</b></td><td>Deep learning con un ecosistema de producción (TF Serving, TF Lite)</td><td>Despliegue en móvil o edge, o equipos que ya lo usan</td></tr>
+   <tr><td><b>Hugging Face</b></td><td>Hub de modelos preentrenados más librerías (transformers)</td><td>Usar o ajustar modelos open source sin partir de cero</td></tr>
+  </tbody>
+ </table>
+ <details><summary>Snippet mínimo de scikit-learn (para entender el flujo)</summary><div class="body">
+  <pre><code>from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import classification_report
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+model = RandomForestClassifier().fit(X_train, y_train)   # training
+pred = model.predict(X_test)                               # inference
+print(classification_report(y_test, pred))                 # precision/recall/F1</code></pre>
+  <p>El flujo siempre es el mismo: <b>datos, split, fit, predict, evaluar</b>.</p>
+ </div></details>
+ <details><summary>Snippet mínimo de PyTorch (la idea del training loop)</summary><div class="body">
+  <pre><code>for epoch in range(10):
+    pred = model(x)              # forward: predecir
+    loss = loss_fn(pred, y)      # medir el error
+    optimizer.zero_grad()
+    loss.backward()              # backpropagation: calcular gradientes
+    optimizer.step()             # ajustar pesos</code></pre>
+  <div class="ana">Analogía: tiras al aro, ves cuánto fallaste (loss), corriges la postura (gradientes) y repites (epochs).</div>
+ </div></details>
+ <details><summary><span class="tag q">P</span>"¿Qué experiencia tienes con TensorFlow o PyTorch?"</summary><div class="body">
+  <div class="say">"Mi experiencia fuerte es integrar IA en aplicaciones: APIs de LLMs, RAG y agentes. Con PyTorch y scikit-learn he trabajado a nivel de proyectos y aprendizaje: entiendo el flujo de entrenamiento, evaluación y métricas. Hoy, en la mayoría de los productos con IA, el trabajo más común es integrar modelos preentrenados, y ahí tengo experiencia práctica."</div>
+  <div class="tip"><b>Tip:</b> sé honesto sobre el nivel. Prometer de más se descubre en la entrevista técnica.</div>
+ </div></details>
+</div></section>
+
+<!-- ============ MLOPS ============ -->
+<section id="mlops"><div class="wrap">
+ <h2>7. MLOps</h2>
+ <p class="lead">Es DevOps aplicado a modelos: llevar un modelo del notebook a producción y mantenerlo sano.</p>
+ <details><summary>Ciclo de vida del modelo</summary><div class="body">
+  <div class="steps">
+   <div><span>Datos: recolección, limpieza y versionado</span></div>
+   <div><span>Entrenamiento y experimentos</span></div>
+   <div><span>Evaluación con métricas y evals</span></div>
+   <div><span>Registro: model registry con versiones</span></div>
+   <div><span>Despliegue como API, batch o edge</span></div>
+   <div><span>Monitoreo de drift, latencia y costo, y reentrenamiento cuando haga falta</span></div>
+  </div>
+ </div></details>
+ <details><summary>Versionado y tracking: MLflow</summary><div class="body">
+  <p><b>MLflow</b> registra cada experimento (parámetros, métricas, artefactos) y tiene un <b>Model Registry</b> con versiones y etapas, como staging y production. Viene integrado en Databricks. Otras opciones: Weights &amp; Biases y DVC (versionado de datos).</p>
+  <div class="ana">Analogía: Git, pero para modelos y experimentos. Responde "¿qué modelo está en producción y con qué datos se entrenó?".</div>
+ </div></details>
+ <details><summary>Data drift y model drift</summary><div class="body">
+  <p><b>Data drift</b>: los datos de entrada cambian respecto al entrenamiento. Por ejemplo, un modelo entrenado con compras de antes de la pandemia recibe patrones nuevos. <b>Concept/model drift</b>: cambia la relación entre las entradas y lo que se predice, y el modelo pierde precisión con el tiempo.</p>
+  <div class="say">"Monitoreo las distribuciones de entrada y las métricas de calidad en producción. Si cruzan un umbral, se dispara una alerta y se evalúa reentrenar."</div>
+ </div></details>
+ <details><summary>LLMOps (MLOps para LLMs)</summary><div class="body">
+  <p>Versionar prompts, correr evals en CI, registrar trazas de cada llamada (con herramientas como LangSmith o Langfuse), controlar costo y latencia y tener fallback entre modelos.</p>
+ </div></details>
+</div></section>
+
+<!-- ============ DATOS ============ -->
+<section id="datos"><div class="wrap">
+ <h2>8. Datos: ETL, plataformas y bases de datos</h2>
+ <details><summary>ETL vs ELT</summary><div class="body">
+  <p><b>ETL</b> = Extract, Transform, Load: se transforma antes de cargar. <b>ELT</b>: se carga crudo y se transforma dentro del warehouse. ELT es lo moderno en la nube, con herramientas como dbt.</p>
+  <div class="ana">Analogía: ETL es lavar y picar las verduras antes de guardarlas en el refrigerador. ELT es guardar todo y picar cuando vas a cocinar.</div>
+  <p>Ejemplo: extraer ventas de la API del ecommerce, limpiar duplicados y cargar en el warehouse cada noche. Orquestadores: Airflow, Azure Data Factory, AWS Glue y Databricks Workflows.</p>
+ </div></details>
+ <details><summary>Data warehouse vs data lake vs lakehouse</summary><div class="body">
+  <div class="cols">
+   <div><b>Warehouse</b><br>Datos estructurados y limpios, optimizados para SQL y reportes. Ej: Snowflake, BigQuery, Redshift, Synapse.</div>
+   <div><b>Lake</b><br>Todo crudo y barato (archivos, logs, imágenes) en almacenamiento de objetos como S3 o ADLS.</div>
+   <div><b>Lakehouse</b><br>Lo mejor de ambos: el lake con capacidades de warehouse. Es el concepto de Databricks, con Delta Lake.</div>
+  </div>
+ </div></details>
+ <details><summary>Databricks y Spark</summary><div class="body">
+  <p><b>Apache Spark</b> procesa grandes volúmenes de datos distribuyendo el trabajo en un cluster de máquinas. <b>Databricks</b> es una plataforma sobre Spark con notebooks, Delta Lake, MLflow, Unity Catalog (gobierno de datos) y servicio de modelos, y corre en AWS, Azure y GCP.</p>
+  <p>Arquitectura medallion: <b>bronze</b> (crudo), <b>silver</b> (limpio) y <b>gold</b> (listo para negocio o BI).</p>
+  <div class="tip"><b>Tip:</b> nombrar bronze/silver/gold demuestra que conoces el vocabulario aunque no lo hayas usado a fondo.</div>
+ </div></details>
+ <details><summary>Herramientas de BI</summary><div class="body">
+  <p>Power BI, Tableau, Looker y Metabase: dashboards para negocio que leen del warehouse o la capa gold. La IA ya se usa ahí para preguntar en lenguaje natural ("text-to-SQL").</p>
+ </div></details>
+ <details><summary>SQL vs NoSQL: cuándo cada una</summary><div class="body">
+  <table class="stack">
+   <thead><tr><th></th><th>SQL</th><th>NoSQL</th></tr></thead>
+   <tbody>
+    <tr><td>Ejemplos</td><td>PostgreSQL, MySQL, SQL Server</td><td>MongoDB, DynamoDB, Redis, Cosmos DB</td></tr>
+    <tr><td>Modelo</td><td>Tablas con esquema fijo y relaciones (JOIN)</td><td>Documentos, clave-valor, grafos; esquema flexible</td></tr>
+    <tr><td>Fuerte en</td><td>Transacciones (ACID) y consistencia, como pagos o pedidos</td><td>Escala horizontal y datos variables, como catálogos, sesiones o logs</td></tr>
+   </tbody>
+  </table>
+  <div class="say">"Uso SQL cuando la integridad y las relaciones importan, como en pedidos y pagos. Uso NoSQL cuando el esquema cambia mucho o necesito escalar lecturas y escrituras masivas. Por ejemplo, Redis para caché o MongoDB para documentos variables. Muchas veces conviven."</div>
+ </div></details>
+</div></section>
+
+<!-- ============ APIS ============ -->
+<section id="apis"><div class="wrap">
+ <h2>9. APIs, backend y arquitectura</h2>
+ <details><summary>REST en 1 minuto</summary><div class="body">
+  <p>Recursos identificados por URL y verbos HTTP: <code>GET /orders</code> (leer), <code>POST /orders</code> (crear), <code>PUT/PATCH /orders/1</code> (actualizar), <code>DELETE /orders/1</code> (borrar).</p>
+  <p>Status codes: 200 OK, 201 Created, 400 Bad Request, 401 sin autenticar, 403 sin permiso, 404 no existe, 429 demasiadas requests (rate limit), 500 error del servidor.</p>
+  <p><b>Idempotencia</b>: repetir la request da el mismo resultado. GET, PUT y DELETE lo son; POST no.</p>
+  <p>Buenas prácticas: versionado (<code>/v1</code>), paginación, autenticación con JWT u OAuth y documentación con OpenAPI/Swagger.</p>
+ </div></details>
+ <details><summary>Cómo servir un modelo detrás de una API</summary><div class="body">
+  <p>Patrón común: un microservicio en Python (<b>FastAPI</b>) carga el modelo y expone <code>POST /predict</code>. Tu backend en Node lo consume como cualquier API, y React muestra el resultado.</p>
+  <pre><code># Python / FastAPI
+@app.post("/predict")
+def predict(data: Input):
+    return {"score": model.predict([data.features])[0]}</code></pre>
+  <pre><code>// Node / Express
+const r = await fetch("http://ml-service/predict", {
+  method: "POST", headers: {"Content-Type":"application/json"},
+  body: JSON.stringify({ features })
+});</code></pre>
+  <div class="tip"><b>Tip:</b> este es el puente perfecto entre tu experiencia en Node y Python/ML: "Node orquesta, Python hace la inferencia".</div>
+ </div></details>
+ <details><summary>Microservicios vs monolito</summary><div class="body">
+  <p><b>Monolito</b>: una sola aplicación. Es simple de empezar, pero todo escala y se despliega junto. <b>Microservicios</b>: servicios pequeños e independientes que se comunican por API o colas (Kafka, RabbitMQ, SQS). Cada uno escala y se despliega por separado, a cambio de más complejidad operativa.</p>
+  <div class="ana">Analogía: el monolito es un restaurante con un solo cocinero que hace todo. Los microservicios son una cocina con estaciones: parrilla, postres, ensaladas.</div>
+  <div class="say">"El servicio de IA suele ir separado, porque tiene necesidades distintas: GPU, más memoria y escalado propio."</div>
+ </div></details>
+</div></section>
+
+<!-- ============ CLOUD ============ -->
+<section id="cloud"><div class="wrap">
+ <h2>10. Cloud, contenedores y CI/CD</h2>
+ <table class="stack">
+  <thead><tr><th>Necesidad</th><th>AWS</th><th>Azure</th><th>GCP</th></tr></thead>
+  <tbody>
+   <tr><td>Almacenamiento</td><td>S3</td><td>Blob Storage / ADLS</td><td>Cloud Storage</td></tr>
+   <tr><td>Plataforma ML</td><td>SageMaker</td><td>Azure Machine Learning</td><td>Vertex AI</td></tr>
+   <tr><td>LLMs gestionados</td><td>Bedrock</td><td>Azure OpenAI / AI Foundry</td><td>Vertex AI (Gemini)</td></tr>
+   <tr><td>Funciones serverless</td><td>Lambda</td><td>Functions</td><td>Cloud Functions / Run</td></tr>
+   <tr><td>Kubernetes</td><td>EKS</td><td>AKS</td><td>GKE</td></tr>
+  </tbody>
+ </table>
+ <details><summary>Docker vs Kubernetes</summary><div class="body">
+  <p><b>Docker</b> empaqueta tu app con todas sus dependencias en una <b>imagen</b>, que corre igual en cualquier lado como <b>contenedor</b>. Se acabó el "en mi máquina funciona". <b>Kubernetes</b> orquesta muchos contenedores: los reparte en servidores, los reinicia si caen, escala según la carga y hace despliegues sin downtime.</p>
+  <div class="ana">Analogía: Docker es un contenedor de barco estándar. Kubernetes es el puerto con grúas que decide dónde va cada contenedor y reemplaza los que se caen al agua.</div>
+  <pre><code>FROM node:22-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+CMD ["node", "server.js"]</code></pre>
+ </div></details>
+ <details><summary>CI/CD y DevOps</summary><div class="body">
+  <p><b>CI</b> (Continuous Integration): con cada push se compila, se corren tests y linting y se construye la imagen. <b>CD</b> (Continuous Delivery/Deployment): se despliega automáticamente a staging y luego a producción. Herramientas: GitHub Actions, GitLab CI, Azure DevOps, Jenkins.</p>
+  <div class="steps">
+   <div><span>Push / Pull Request</span></div>
+   <div><span>Tests, linting y build</span></div>
+   <div><span>Construir la imagen Docker y subirla al registry</span></div>
+   <div><span>Desplegar a staging y luego a producción, con rollback si algo falla</span></div>
+  </div>
+  <div class="say">"En IA, el pipeline además corre evals del modelo o del prompt: si la calidad baja de un umbral, no se despliega."</div>
+ </div></details>
+</div></section>
+
+<!-- ============ PERFIL ============ -->
+<section id="perfil"><div class="wrap">
+ <h2>11. Cómo conectar tu perfil con el aviso</h2>
+ <table class="stack">
+  <thead><tr><th>Requisito</th><th>Lo que dices</th></tr></thead>
+  <tbody>
+   <tr><td>4+ años full stack</td><td>"4+ años con React y Node en producción, más algo de Java."</td></tr>
+   <tr><td>Python + otro lenguaje de backend</td><td>"Node es mi backend principal. Uso Python para scripting e IA, y lo estoy profundizando en ML."</td></tr>
+   <tr><td>Frontend</td><td>"React, incluida la migración a React 19, y UIs para funcionalidades de IA como chats con streaming."</td></tr>
+   <tr><td>APIs REST</td><td>"Diseño y consumo APIs a diario: autenticación, paginación, manejo de errores."</td></tr>
+   <tr><td>Funcionalidades de IA</td><td>"Migración guiada por specs con agentes, skills y MCP; integración de LLMs."</td></tr>
+   <tr><td>ML / Databricks / MLOps</td><td>"Conozco los conceptos y el ecosistema (MLflow, lakehouse) y lo estoy llevando a la práctica." Usa la fórmula honestidad + concepto + puente + plan.</td></tr>
+  </tbody>
+ </table>
+ <div class="tip"><b>Tip:</b> tu ventaja diferencial es <b>llevar IA a producción de punta a punta</b>. Muchos perfiles de ML no saben hacer la app; tú sí.</div>
+</div></section>
+
+<!-- ============ GLOSARIO ============ -->
+<section id="glosario"><div class="wrap">
+ <h2>12. Glosario rápido</h2>
+ <table class="stack" id="gl">
+  <thead><tr><th>Término</th><th>En una línea</th></tr></thead>
+  <tbody></tbody>
+ </table>
+</div></section>
+
+<!-- ============ CHECKLIST ============ -->
+<section id="checklist"><div class="wrap">
+ <h2>13. Preguntas para HR y checklist final</h2>
+ <h3>Preguntas para hacerles tú (elige 2 o 3)</h3>
+ <ul>
+  <li>¿Cómo es el proceso de selección completo y qué evalúa la etapa técnica?</li>
+  <li>¿Qué tipo de proyectos de IA tiene hoy el equipo y en qué etapa están (prototipo o producción)?</li>
+  <li>¿Con qué stack trabajan: cloud, Databricks, qué LLMs?</li>
+  <li>¿Cómo es el equipo y con quién trabajaría día a día?</li>
+  <li>¿Cómo se mide el éxito en este rol en los primeros 6 meses?</li>
+ </ul>
+ <h3>Checklist de última hora</h3>
+ <div class="check" id="ck"></div>
+</div></section>
+
+<footer><div class="wrap">Las respuestas son modelos: dilas con tus palabras y con tus números reales.</div></footer>
+
+<script>
+{
+const gl=[
+["Agente","LLM que actúa en un bucle con herramientas hasta cumplir un objetivo."],
+["Alucinación","El modelo inventa información con total seguridad."],
+["API REST","Interfaz HTTP basada en recursos (URL) y verbos (GET, POST…)."],
+["CI/CD","Automatizar tests, build y despliegue en cada cambio."],
+["Chunking","Cortar documentos en fragmentos para indexarlos en RAG."],
+["Context window","Máximo de tokens que el modelo ve a la vez."],
+["Context engineering","Diseñar toda la información que recibe el modelo."],
+["Data drift","Los datos de producción cambian respecto al entrenamiento."],
+["Data lake / warehouse / lakehouse","Crudo y barato / limpio para SQL / ambos combinados."],
+["Databricks","Plataforma de datos e IA sobre Spark, con Delta Lake y MLflow."],
+["Docker","Empaqueta una app y sus dependencias en un contenedor portable."],
+["Embedding","Vector numérico que representa el significado de un texto."],
+["ETL / ELT","Extraer, transformar y cargar datos / cargar y luego transformar."],
+["Evals","Tests de calidad para prompts y modelos."],
+["Few-shot","Dar ejemplos resueltos en el prompt."],
+["Fine-tuning","Reentrenar un modelo con datos propios."],
+["Guardrails","Reglas que limitan lo que el modelo o agente puede hacer o decir."],
+["Inference","Usar un modelo entrenado para predecir sobre datos nuevos."],
+["Kubernetes","Orquesta contenedores: escala, reinicia y despliega."],
+["LLM","Modelo de lenguaje grande que predice el siguiente token."],
+["MCP","Protocolo estándar para conectar modelos con herramientas y datos."],
+["Microservicios","App dividida en servicios pequeños e independientes."],
+["MLflow","Tracking de experimentos y registro de versiones de modelos."],
+["MLOps","Prácticas para desplegar, versionar y monitorear modelos."],
+["Overfitting","El modelo memoriza el entrenamiento y falla con datos nuevos."],
+["Precision / Recall","Calidad de lo que marqué como positivo / cobertura de los positivos reales."],
+["Prompt injection","Texto malicioso que intenta cambiar las instrucciones del modelo."],
+["RAG","Buscar en documentos propios y pasárselos al LLM antes de responder."],
+["Skills","Instrucciones empaquetadas y reutilizables para un agente."],
+["Spec-Driven Development","La spec en Markdown es el contrato; la IA genera código a partir de ella."],
+["Spark","Motor de procesamiento distribuido de datos masivos."],
+["SSE / streaming","Enviar la respuesta del LLM token por token a la UI."],
+["Temperature","Controla la aleatoriedad de la salida (0 = preciso)."],
+["Token","Pedazo de palabra; la unidad de cobro y de límite de los LLMs."],
+["Tool calling","El LLM pide ejecutar una función y tu código la ejecuta."],
+["Vector DB","Base que guarda embeddings y busca los más similares."],
+["XSLT","Lenguaje de plantillas (.xsl) que transforma XML en HTML u otros formatos."]
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.querySelector('#gl tbody').innerHTML=gl.map(([t,d])=>`<tr><td><b>${esc(t)}</b></td><td>${esc(d)}</td></tr>`).join('');
+
+const ck=["Leí tu pitch de 60 s en voz alta 2 veces","Tengo mis números reales de la migración (páginas, horas antes y después)","Practiqué la historia STAR de la IA en 60 s y en 2 min","Puedo explicar RAG con el ejemplo del chatbot","Puedo explicar embeddings, agente y MCP con una analogía","Revisé 5 minutos la web y el producto de la empresa","Tengo un rango salarial y una fecha de inicio","Elegí 2 o 3 preguntas para hacerle a HR","Audio, cámara, internet y un vaso de agua listos"];
+let saved={};try{saved=JSON.parse(localStorage.getItem('ck-ai')||'{}')}catch(e){}
+const box=document.getElementById('ck');
+box.innerHTML=ck.map((t,i)=>`<label><input type="checkbox" id="ck${i}" ${saved[i]?'checked':''}><span>${esc(t)}</span></label>`).join('');
+box.addEventListener('change',e=>{saved[e.target.id.slice(2)]=e.target.checked;try{localStorage.setItem('ck-ai',JSON.stringify(saved))}catch(err){}});
+
+const all=[...document.querySelectorAll('details')];
+document.getElementById('openAll').onclick=()=>all.forEach(d=>d.open=true);
+document.getElementById('closeAll').onclick=()=>all.forEach(d=>d.open=false);
+
+const rows=[...document.querySelectorAll('#gl tbody tr')];
+const secs=[...document.querySelectorAll('section')];
+document.getElementById('q').addEventListener('input',e=>{
+ const q=e.target.value.trim().toLowerCase();
+ all.forEach(d=>{const hit=!q||d.textContent.toLowerCase().includes(q);d.classList.toggle('hide',!hit);if(q)d.open=hit});
+ rows.forEach(r=>r.classList.toggle('hide',!!q&&!r.textContent.toLowerCase().includes(q)));
+ secs.forEach(s=>s.classList.toggle('hide',!!q&&!s.textContent.toLowerCase().includes(q)));
+});
+}
+</script>
+</body>
+</html>
