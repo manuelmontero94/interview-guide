@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Guía entrevista AI Engineer</title>
-<meta name="claude:search" content="Guía de estudio en español para una entrevista de AI Engineer: conceptos de ML, LLMs, RAG, MLOps, datos, APIs, cloud y DevOps explicados con analogías, preguntas probables, respuestas modelo y tips. Incluye una historia STAR sobre migrar páginas legacy a React con un agente de IA, un banco de preguntas, glosario y checklist. Se lee como un cuaderno de repaso con secciones plegables y buscador.">
+<meta name="claude:search" content="Guía de estudio en español para una entrevista de AI Engineer: prioridades del aviso (IA en producción, Databricks y BI, MLOps, LLMs, microservicios, plataformas de datos) y conceptos de ML, LLMs, RAG, MLOps, datos, APIs, cloud y DevOps explicados con analogías, preguntas probables, respuestas modelo y tips. Incluye una historia STAR sobre migrar páginas legacy a React con un agente de IA, un banco de preguntas, glosario y checklist. Se lee como un cuaderno de repaso con secciones plegables y buscador.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -38,6 +38,7 @@ input[type=search]{flex:1 1 260px;font:16px Inter,sans-serif;padding:11px 14px;b
 input[type=search]:focus{border-color:var(--hot);outline:none}
 button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
 button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+section a{color:inherit;text-decoration-color:var(--hot)}
 section{padding:34px 0 10px;border-top:1px solid var(--line)}
 section>.wrap>p.lead{color:var(--mute);margin:0 0 14px;max-width:70ch}
 details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:0 18px}
@@ -90,7 +91,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 </header>
 
 <nav aria-label="Secciones"><div class="scroll">
- <a href="#hr">HR</a><a href="#historia">Tu historia IA</a><a href="#banco">Banco IA</a><a href="#llm">LLMs y RAG</a><a href="#ml">ML básico</a><a href="#frameworks">Frameworks</a><a href="#mlops">MLOps</a><a href="#datos">Datos</a><a href="#apis">APIs</a><a href="#cloud">Cloud y DevOps</a><a href="#perfil">Tu perfil</a><a href="#glosario">Glosario</a><a href="#checklist">Checklist</a>
+ <a href="#prioridades">Prioridades</a><a href="practica.html">Práctica →</a><a href="#hr">HR</a><a href="#historia">Tu historia IA</a><a href="#banco">Banco IA</a><a href="#llm">LLMs y RAG</a><a href="#ml">ML básico</a><a href="#frameworks">Frameworks</a><a href="#mlops">MLOps</a><a href="#datos">Datos</a><a href="#apis">APIs</a><a href="#cloud">Cloud y DevOps</a><a href="#perfil">Tu perfil</a><a href="#glosario">Glosario</a><a href="#checklist">Checklist</a>
 </div></nav>
 
 <div class="wrap">
@@ -101,9 +102,105 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
  </div>
 </div>
 
+<!-- ============ PRIORIDADES ============ -->
+<section id="prioridades"><div class="wrap">
+ <h2>1. Prioridades del aviso</h2>
+ <p class="lead">Estos seis temas pesan más. Aquí está qué decir; en la <a href="practica.html">página de práctica</a> los haces con las manos.</p>
+ <table class="stack">
+  <thead><tr><th>Tema</th><th>Qué evalúan</th><th>Tu puente</th></tr></thead>
+  <tbody>
+   <tr><td>IA en producción</td><td>Que pienses más allá de la demo</td><td>Migración real con un agente, más React y Node</td></tr>
+   <tr><td>Databricks, warehouses, BI</td><td>Vocabulario y flujo del dato</td><td>APIs que consumen y transforman datos</td></tr>
+   <tr><td>MLOps</td><td>Versionar, monitorear y revertir</td><td>Git, revisión de código y tests</td></tr>
+   <tr><td>LLMs y embeddings</td><td>Que expliques RAG sin trabarte</td><td>La migración con un agente de IA</td></tr>
+   <tr><td>Microservicios</td><td>Comunicación y fallos entre servicios</td><td>Backend en Node y APIs REST</td></tr>
+   <tr><td>Plataformas de datos</td><td>Que entiendas volumen y calidad</td><td>APIs que consumen datos en apps web</td></tr>
+  </tbody>
+ </table>
+ <div class="tip"><b>Tip:</b> si no lo has hecho, usa <b>honestidad + concepto + puente + plan</b>. Nunca afirmes experiencia que no tienes. Di "lo estoy practicando" solo si ya empezaste los ejercicios.</div>
+
+ <details><summary>1. Funcionalidades de IA en producción</summary><div class="body">
+  <p>Es llevar un modelo a usuarios reales con <b>fiabilidad, calidad, costo y seguridad</b> controlados: timeouts, fallback, evals, logs y despliegue gradual con feature flags.</p>
+  <div class="ana">Analogía: la demo es cocinar para un amigo; producción es un restaurante lleno.</div>
+  <p><b>Ejemplo:</b> un chat de soporte: el backend pone timeout, usa un modelo de respaldo, valida la salida y registra latencia y costo.</p>
+  <p><span class="tag q">P</span><b>¿Has construido funcionalidades de IA en producción?</b></p>
+  <div class="say">"Una funcionalidad de IA dentro de un producto, todavía no. Sí usé IA en un trabajo real: la migración de XSLT a React 19 con un agente, con specs y verificación. Para producción sé qué hace falta: timeouts, fallback, evals y monitoreo, y lo estoy practicando."</div>
+  <p><span class="tag q">P</span><b>¿Qué pasa si el modelo falla o tarda?</b></p>
+  <div class="say">"Pongo un timeout, paso a un modelo de respaldo o muestro un mensaje claro. El resto de la app sigue funcionando y queda registrado."</div>
+  <p><span class="tag q">P</span><b>¿Cómo lanzas algo así sin riesgo?</b></p>
+  <div class="say">"Detrás de un feature flag, primero para un grupo pequeño, con evals antes y métricas después. Si algo va mal, se apaga."</div>
+  <div class="tip"><b>Tip:</b> no llames "producción" a tu proceso con el agente. Fue IA para desarrollar, no IA dentro del producto. Decirlo tú genera confianza.</div>
+  <p>Más: <a href="#llm">LLMs y GenAI</a> · Practica: <a href="practica.html#prod">ejercicios</a></p>
+ </div></details>
+
+ <details><summary>2. Databricks, data warehouses y BI</summary><div class="body">
+  <p>Un <b>warehouse</b> guarda datos limpios para SQL. <b>Databricks</b> es una plataforma lakehouse sobre Spark. Las herramientas de <b>BI</b> (Power BI, Tableau, Looker) muestran dashboards sobre esos datos.</p>
+  <div class="ana">Analogía: bronze es el mercado, silver los ingredientes lavados y gold el plato servido.</div>
+  <p><b>Ejemplo:</b> ventas crudas (bronze), sin duplicados (silver), ventas por mes y país (gold) y un dashboard encima. En un <b>modelo estrella</b>, las ventas son los hechos y cliente o producto son dimensiones.</p>
+  <p><span class="tag q">P</span><b>¿Conoces Databricks?</b></p>
+  <div class="say">"No lo he usado en el trabajo. Sé que es una plataforma lakehouse sobre Spark, con Delta Lake, MLflow y Unity Catalog. Mi puente es que trabajo con APIs que producen y consumen datos, y lo estoy practicando en Free Edition."</div>
+  <p><span class="tag q">P</span><b>¿Warehouse o lakehouse?</b></p>
+  <div class="say">"El warehouse es ideal para datos estructurados y reportes. El lakehouse guarda además datos crudos y sirve para ML, sobre archivos baratos con tablas confiables."</div>
+  <div class="tip"><b>Tip:</b> di "lo estoy practicando" solo si ya empezaste los ejercicios.</div>
+  <p>Más: <a href="#datos">Datos</a> · Practica: <a href="practica.html#datos">ejercicios</a></p>
+ </div></details>
+
+ <details><summary>3. MLOps: ciclo de vida, monitoreo y versiones</summary><div class="body">
+  <p>Son las prácticas para que un modelo se pueda <b>reproducir, desplegar, vigilar y revertir</b>.</p>
+  <div class="ana">Analogía: es DevOps, pero además del código cambian los datos.</div>
+  <p><b>Ejemplo:</b> en el registry de MLflow, el alias <code>champion</code> apunta a la versión en producción. Revertir es mover el alias.</p>
+  <p><span class="tag q">P</span><b>¿Qué versionas?</b></p>
+  <div class="say">"Código, datos, parámetros, entorno y el modelo. En LLMs también los prompts y la versión del modelo del proveedor."</div>
+  <p><span class="tag q">P</span><b>¿Qué monitoreas?</b></p>
+  <div class="say">"Sistema (latencia, errores, costo), datos (nulos y drift) y calidad (métricas reales, evals y votos de usuarios)."</div>
+  <p><span class="tag q">P</span><b>¿Qué experiencia tienes en MLOps?</b></p>
+  <div class="say">"No he operado modelos en el trabajo. Traigo Git, revisión y tests, y practico registro y alias con MLflow."</div>
+  <div class="tip"><b>Tip:</b> la palabra que une todo es <b>trazabilidad</b>: saber qué está corriendo y de dónde salió.</div>
+  <p>Más: <a href="#mlops">MLOps</a> · Practica: <a href="practica.html#mlops">ejercicios</a></p>
+ </div></details>
+
+ <details><summary>4. LLMs, embeddings y GenAI</summary><div class="body">
+  <p>Un <b>LLM</b> predice texto token a token. Un <b>embedding</b> representa significado como un vector. <b>RAG</b> busca con embeddings y le pasa lo encontrado al LLM.</p>
+  <div class="ana">Analogía: un examen a libro abierto: primero buscas la página y después respondes.</div>
+  <p><b>Ejemplo:</b> "olvidé mi clave" encuentra el artículo "Recuperar contraseña" y el LLM lo explica citando la fuente.</p>
+  <p><span class="tag q">P</span><b>Explícame RAG.</b></p>
+  <div class="say">"Indexo los documentos como embeddings. Ante una pregunta recupero los más parecidos y el LLM responde con ese contexto. Así usa información propia sin reentrenar."</div>
+  <p><span class="tag q">P</span><b>¿Cómo sabes que funciona?</b></p>
+  <div class="say">"Mido dos cosas por separado: si la búsqueda trae el documento correcto, con recall@k, y si la respuesta es fiel a ese contexto."</div>
+  <div class="tip"><b>Tip:</b> un buen detalle: recuperar el documento correcto no garantiza que la respuesta sea correcta.</div>
+  <p>Más: <a href="#llm">LLMs y GenAI</a> · Practica: <a href="practica.html#llm">ejercicios</a></p>
+ </div></details>
+
+ <details><summary>5. Arquitectura de microservicios</summary><div class="body">
+  <p>Servicios pequeños que se despliegan y escalan por separado y se comunican por <b>HTTP o colas</b>. El costo es manejar fallos de red.</p>
+  <div class="ana">Analogía: una cocina con estaciones en lugar de un solo cocinero.</div>
+  <p><b>Ejemplo:</b> Node como gateway y un servicio en Python para la IA, con timeout, reintentos y <b>circuit breaker</b>.</p>
+  <p><span class="tag q">P</span><b>¿Qué pasa si un servicio cae?</b></p>
+  <div class="say">"Timeouts, reintentos con backoff solo en operaciones idempotentes, circuit breaker y una respuesta degradada."</div>
+  <p><span class="tag q">P</span><b>¿HTTP o cola?</b></p>
+  <div class="say">"HTTP si el usuario espera la respuesta. Cola si la tarea es lenta o masiva, con reintentos y dead letter queue."</div>
+  <p><span class="tag q">P</span><b>¿Siempre usarías microservicios?</b></p>
+  <div class="say">"No. Para un equipo chico, un monolito ordenado suele ser mejor. Separo cuando algo necesita escalar o desplegarse distinto, como la IA."</div>
+  <div class="tip"><b>Tip:</b> menciona siempre el costo: más despliegues, más monitoreo y trazas distribuidas.</div>
+  <p>Más: <a href="#apis">APIs y arquitectura</a> · Practica: <a href="practica.html#ms">ejercicios</a></p>
+ </div></details>
+
+ <details><summary>6. Plataformas de datos y analítica</summary><div class="body">
+  <p>Sistemas que mueven y consultan muchos datos. Claves: <b>batch o streaming</b>, cargas incrementales, particiones, calidad e <b>idempotencia</b>.</p>
+  <div class="ana">Analogía: batch es el cartero que pasa una vez al día; streaming es un chat.</div>
+  <p><b>Ejemplo:</b> cada noche se cargan solo las ventas nuevas con un <b>upsert</b>. Si el job se repite, nada se duplica.</p>
+  <p><span class="tag q">P</span><b>¿Has trabajado con muchos datos?</b></p>
+  <div class="say">"No en una plataforma de datos como tal. Trabajo con APIs en aplicaciones web y entiendo lo que cambia a escala: procesar por partes, particionar y validar. Lo estoy practicando."</div>
+  <p><span class="tag q">P</span><b>¿Cómo evitas datos malos en un dashboard?</b></p>
+  <div class="say">"Con chequeos antes de publicar: ids únicos, nulos, rangos y que hayan llegado datos. Si fallan, no se actualiza gold y se avisa."</div>
+  <div class="tip"><b>Tip:</b> si te preguntan por volúmenes que manejaste, da los reales. No los infles.</div>
+  <p>Más: <a href="#datos">Datos</a> · Practica: <a href="practica.html#plataforma">ejercicios</a></p>
+ </div></details>
+</div></section>
+
 <!-- ============ HR ============ -->
 <section id="hr"><div class="wrap">
- <h2>1. Cómo encarar a HR</h2>
+ <h2>2. Cómo encarar a HR</h2>
  <p class="lead">HR filtra por encaje, motivación y claridad. Revisan el aviso punto por punto. Ten una frase lista para cada requisito.</p>
 
  <details><summary>Método STAR: la forma de contar cualquier experiencia</summary><div class="body">
@@ -118,7 +215,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 
  <details><summary>Cuando no conoces una tecnología del aviso</summary><div class="body">
   <p>Nunca digas solo "no". Usa la fórmula <b>honestidad + concepto + puente + plan</b>.</p>
-  <div class="say">"No lo he usado en producción, pero entiendo para qué sirve: Databricks es una plataforma para procesar grandes volúmenes de datos y entrenar modelos sobre Spark. Mi experiencia más cercana es diseñar APIs que consumen y transforman datos en Node. Lo aprendería empezando por su Community Edition y sus notebooks."</div>
+  <div class="say">"No lo he usado en producción, pero entiendo para qué sirve: Databricks es una plataforma para procesar grandes volúmenes de datos y entrenar modelos sobre Spark. Mi experiencia más cercana es diseñar APIs que consumen y transforman datos en Node. Lo aprendería empezando por su Free Edition y sus notebooks."</div>
  </div></details>
 
  <details><summary><span class="tag q">P</span>"Cuéntame de ti"</summary><div class="body">
@@ -148,7 +245,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 
 <!-- ============ HISTORIA ============ -->
 <section id="historia"><div class="wrap">
- <h2>2. Tu historia estrella: migración XSLT → React 19 con IA</h2>
+ <h2>3. Tu historia estrella: migración XSLT → React 19 con IA</h2>
  <p class="lead">Es tu mejor carta, porque es IA aplicada con resultado medible. Abajo están las dos versiones de la respuesta y cada concepto que la sostiene.</p>
 
  <details open><summary><span class="tag a">R</span>Versión de 60 segundos: "¿Cuál ha sido tu mayor reto usando IA?"</summary><div class="body">
@@ -226,7 +323,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 
 <!-- ============ BANCO ============ -->
 <section id="banco"><div class="wrap">
- <h2>3. Banco de preguntas: IA en el trabajo</h2>
+ <h2>4. Banco de preguntas: IA en el trabajo</h2>
  <p class="lead">Son las preguntas más probables para el rol. Cada una trae 1 o 2 respuestas adaptadas a tu perfil.</p>
 
  <details><summary><span class="tag q">P</span>¿Cómo validas lo que genera la IA?</summary><div class="body">
@@ -288,7 +385,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 
 <!-- ============ LLM ============ -->
 <section id="llm"><div class="wrap">
- <h2>4. LLMs y GenAI</h2>
+ <h2>5. LLMs y GenAI</h2>
  <p class="lead">Es el tema más preguntado hoy y aparece en el aviso como "LLMs, embeddings, generative AI".</p>
 
  <details><summary>LLM, tokens, temperature</summary><div class="body">
@@ -359,7 +456,7 @@ if (msg.tool_call?.name === "getOrder") {
 
 <!-- ============ ML ============ -->
 <section id="ml"><div class="wrap">
- <h2>5. Fundamentos de Machine Learning</h2>
+ <h2>6. Fundamentos de Machine Learning</h2>
  <p class="lead">El aviso pide experiencia con frameworks de ML. Con HR basta que expliques estos conceptos con soltura.</p>
 
  <details><summary>IA vs ML vs Deep Learning vs GenAI</summary><div class="body">
@@ -404,7 +501,7 @@ if (msg.tool_call?.name === "getOrder") {
 
 <!-- ============ FRAMEWORKS ============ -->
 <section id="frameworks"><div class="wrap">
- <h2>6. Frameworks de ML</h2>
+ <h2>7. Frameworks de ML</h2>
  <table class="stack">
   <thead><tr><th>Framework</th><th>Para qué</th><th>Cuándo lo eliges</th></tr></thead>
   <tbody>
@@ -442,7 +539,7 @@ print(classification_report(y_test, pred))                 # precision/recall/F1
 
 <!-- ============ MLOPS ============ -->
 <section id="mlops"><div class="wrap">
- <h2>7. MLOps</h2>
+ <h2>8. MLOps</h2>
  <p class="lead">Es DevOps aplicado a modelos: llevar un modelo del notebook a producción y mantenerlo sano.</p>
  <details><summary>Ciclo de vida del modelo</summary><div class="body">
   <div class="steps">
@@ -455,7 +552,7 @@ print(classification_report(y_test, pred))                 # precision/recall/F1
   </div>
  </div></details>
  <details><summary>Versionado y tracking: MLflow</summary><div class="body">
-  <p><b>MLflow</b> registra cada experimento (parámetros, métricas, artefactos) y tiene un <b>Model Registry</b> con versiones y etapas, como staging y production. Viene integrado en Databricks. Otras opciones: Weights &amp; Biases y DVC (versionado de datos).</p>
+  <p><b>MLflow</b> registra cada experimento (parámetros, métricas, artefactos) y tiene un <b>Model Registry</b> con versiones y <b>alias</b>, como <code>champion</code> y <code>challenger</code> (las etapas staging y production están deprecadas). Viene integrado en Databricks. Otras opciones: Weights &amp; Biases y DVC (versionado de datos).</p>
   <div class="ana">Analogía: Git, pero para modelos y experimentos. Responde "¿qué modelo está en producción y con qué datos se entrenó?".</div>
  </div></details>
  <details><summary>Data drift y model drift</summary><div class="body">
@@ -469,7 +566,7 @@ print(classification_report(y_test, pred))                 # precision/recall/F1
 
 <!-- ============ DATOS ============ -->
 <section id="datos"><div class="wrap">
- <h2>8. Datos: ETL, plataformas y bases de datos</h2>
+ <h2>9. Datos: ETL, plataformas y bases de datos</h2>
  <details><summary>ETL vs ELT</summary><div class="body">
   <p><b>ETL</b> = Extract, Transform, Load: se transforma antes de cargar. <b>ELT</b>: se carga crudo y se transforma dentro del warehouse. ELT es lo moderno en la nube, con herramientas como dbt.</p>
   <div class="ana">Analogía: ETL es lavar y picar las verduras antes de guardarlas en el refrigerador. ELT es guardar todo y picar cuando vas a cocinar.</div>
@@ -505,7 +602,7 @@ print(classification_report(y_test, pred))                 # precision/recall/F1
 
 <!-- ============ APIS ============ -->
 <section id="apis"><div class="wrap">
- <h2>9. APIs, backend y arquitectura</h2>
+ <h2>10. APIs, backend y arquitectura</h2>
  <details><summary>REST en 1 minuto</summary><div class="body">
   <p>Recursos identificados por URL y verbos HTTP: <code>GET /orders</code> (leer), <code>POST /orders</code> (crear), <code>PUT/PATCH /orders/1</code> (actualizar), <code>DELETE /orders/1</code> (borrar).</p>
   <p>Status codes: 200 OK, 201 Created, 400 Bad Request, 401 sin autenticar, 403 sin permiso, 404 no existe, 429 demasiadas requests (rate limit), 500 error del servidor.</p>
@@ -534,7 +631,7 @@ const r = await fetch("http://ml-service/predict", {
 
 <!-- ============ CLOUD ============ -->
 <section id="cloud"><div class="wrap">
- <h2>10. Cloud, contenedores y CI/CD</h2>
+ <h2>11. Cloud, contenedores y CI/CD</h2>
  <table class="stack">
   <thead><tr><th>Necesidad</th><th>AWS</th><th>Azure</th><th>GCP</th></tr></thead>
   <tbody>
@@ -569,15 +666,15 @@ CMD ["node", "server.js"]</code></pre>
 
 <!-- ============ PERFIL ============ -->
 <section id="perfil"><div class="wrap">
- <h2>11. Cómo conectar tu perfil con el aviso</h2>
+ <h2>12. Cómo conectar tu perfil con el aviso</h2>
  <table class="stack">
   <thead><tr><th>Requisito</th><th>Lo que dices</th></tr></thead>
   <tbody>
    <tr><td>4+ años full stack</td><td>"4+ años con React y Node en producción, más algo de Java."</td></tr>
    <tr><td>Python + otro lenguaje de backend</td><td>"Node es mi backend principal. Uso Python para scripting e IA, y lo estoy profundizando en ML."</td></tr>
-   <tr><td>Frontend</td><td>"React, incluida la migración a React 19, y UIs para funcionalidades de IA como chats con streaming."</td></tr>
+   <tr><td>Frontend</td><td>"React, incluida la migración a React 19. Sé cómo se arma la UI de un chat con streaming y lo estoy practicando."</td></tr>
    <tr><td>APIs REST</td><td>"Diseño y consumo APIs a diario: autenticación, paginación, manejo de errores."</td></tr>
-   <tr><td>Funcionalidades de IA</td><td>"Migración guiada por specs con agentes, skills y MCP; integración de LLMs."</td></tr>
+   <tr><td>Funcionalidades de IA</td><td>"En el trabajo, una migración guiada por specs con agentes, skills y MCP. La integración de LLMs en una app la estoy practicando por mi cuenta."</td></tr>
    <tr><td>ML / Databricks / MLOps</td><td>"Conozco los conceptos y el ecosistema (MLflow, lakehouse) y lo estoy llevando a la práctica." Usa la fórmula honestidad + concepto + puente + plan.</td></tr>
   </tbody>
  </table>
@@ -586,7 +683,7 @@ CMD ["node", "server.js"]</code></pre>
 
 <!-- ============ GLOSARIO ============ -->
 <section id="glosario"><div class="wrap">
- <h2>12. Glosario rápido</h2>
+ <h2>13. Glosario rápido</h2>
  <table class="stack" id="gl">
   <thead><tr><th>Término</th><th>En una línea</th></tr></thead>
   <tbody></tbody>
@@ -595,7 +692,7 @@ CMD ["node", "server.js"]</code></pre>
 
 <!-- ============ CHECKLIST ============ -->
 <section id="checklist"><div class="wrap">
- <h2>13. Preguntas para HR y checklist final</h2>
+ <h2>14. Preguntas para HR y checklist final</h2>
  <h3>Preguntas para hacerles tú (elige 2 o 3)</h3>
  <ul>
   <li>¿Cómo es el proceso de selección completo y qué evalúa la etapa técnica?</li>
@@ -614,47 +711,62 @@ CMD ["node", "server.js"]</code></pre>
 {
 const gl=[
 ["Agente","LLM que actúa en un bucle con herramientas hasta cumplir un objetivo."],
+["Alias (MLflow)","Nombre que apunta a una versión de un modelo, como champion."],
 ["Alucinación","El modelo inventa información con total seguridad."],
 ["API REST","Interfaz HTTP basada en recursos (URL) y verbos (GET, POST…)."],
-["CI/CD","Automatizar tests, build y despliegue en cada cambio."],
+["Batch / streaming","Procesar por lotes cada cierto tiempo / evento por evento."],
+["BI","Dashboards y reportes para el negocio (Power BI, Tableau, Looker)."],
 ["Chunking","Cortar documentos en fragmentos para indexarlos en RAG."],
-["Context window","Máximo de tokens que el modelo ve a la vez."],
+["CI/CD","Automatizar tests, build y despliegue en cada cambio."],
+["Circuit breaker","Deja de llamar a un servicio que falla, durante un rato."],
 ["Context engineering","Diseñar toda la información que recibe el modelo."],
+["Context window","Máximo de tokens que el modelo ve a la vez."],
 ["Data drift","Los datos de producción cambian respecto al entrenamiento."],
 ["Data lake / warehouse / lakehouse","Crudo y barato / limpio para SQL / ambos combinados."],
 ["Databricks","Plataforma de datos e IA sobre Spark, con Delta Lake y MLflow."],
+["Dead letter queue","Cola donde quedan los mensajes que fallan siempre."],
+["Delta Lake","Formato de tabla con transacciones ACID y versiones sobre un data lake."],
 ["Docker","Empaqueta una app y sus dependencias en un contenedor portable."],
 ["Embedding","Vector numérico que representa el significado de un texto."],
 ["ETL / ELT","Extraer, transformar y cargar datos / cargar y luego transformar."],
 ["Evals","Tests de calidad para prompts y modelos."],
+["Fallback","Plan B cuando algo falla, como otro modelo o un mensaje."],
+["Feature flag","Interruptor para activar una funcionalidad sin desplegar de nuevo."],
 ["Few-shot","Dar ejemplos resueltos en el prompt."],
 ["Fine-tuning","Reentrenar un modelo con datos propios."],
 ["Guardrails","Reglas que limitan lo que el modelo o agente puede hacer o decir."],
+["Idempotencia","Repetir una operación no cambia el resultado."],
 ["Inference","Usar un modelo entrenado para predecir sobre datos nuevos."],
 ["Kubernetes","Orquesta contenedores: escala, reinicia y despliega."],
 ["LLM","Modelo de lenguaje grande que predice el siguiente token."],
 ["MCP","Protocolo estándar para conectar modelos con herramientas y datos."],
+["Medallion","Capas bronze (crudo), silver (limpio) y gold (negocio)."],
 ["Microservicios","App dividida en servicios pequeños e independientes."],
 ["MLflow","Tracking de experimentos y registro de versiones de modelos."],
 ["MLOps","Prácticas para desplegar, versionar y monitorear modelos."],
+["Model registry","Catálogo de modelos con sus versiones."],
+["Modelo estrella","Tabla de hechos rodeada de tablas de dimensiones."],
 ["Overfitting","El modelo memoriza el entrenamiento y falla con datos nuevos."],
 ["Precision / Recall","Calidad de lo que marqué como positivo / cobertura de los positivos reales."],
 ["Prompt injection","Texto malicioso que intenta cambiar las instrucciones del modelo."],
+["PSI","Medida de cuánto cambió una distribución; sirve para detectar drift."],
 ["RAG","Buscar en documentos propios y pasárselos al LLM antes de responder."],
+["recall@k","Proporción de consultas cuyo documento correcto está entre los k primeros."],
 ["Skills","Instrucciones empaquetadas y reutilizables para un agente."],
-["Spec-Driven Development","La spec en Markdown es el contrato; la IA genera código a partir de ella."],
 ["Spark","Motor de procesamiento distribuido de datos masivos."],
+["Spec-Driven Development","La spec en Markdown es el contrato; la IA genera código a partir de ella."],
 ["SSE / streaming","Enviar la respuesta del LLM token por token a la UI."],
 ["Temperature","Controla la aleatoriedad de la salida (0 = preciso)."],
 ["Token","Pedazo de palabra; la unidad de cobro y de límite de los LLMs."],
 ["Tool calling","El LLM pide ejecutar una función y tu código la ejecuta."],
+["Upsert","Insertar si no existe; actualizar si ya existe."],
 ["Vector DB","Base que guarda embeddings y busca los más similares."],
 ["XSLT","Lenguaje de plantillas (.xsl) que transforma XML en HTML u otros formatos."]
 ];
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.querySelector('#gl tbody').innerHTML=gl.map(([t,d])=>`<tr><td><b>${esc(t)}</b></td><td>${esc(d)}</td></tr>`).join('');
 
-const ck=["Leí tu pitch de 60 s en voz alta 2 veces","Tengo mis números reales de la migración (páginas, horas antes y después)","Practiqué la historia STAR de la IA en 60 s y en 2 min","Puedo explicar RAG con el ejemplo del chatbot","Puedo explicar embeddings, agente y MCP con una analogía","Revisé 5 minutos la web y el producto de la empresa","Tengo un rango salarial y una fecha de inicio","Elegí 2 o 3 preguntas para hacerle a HR","Audio, cámara, internet y un vaso de agua listos"];
+const ck=["Leí tu pitch de 60 s en voz alta 2 veces","Tengo mis números reales de la migración (páginas, horas antes y después)","Practiqué la historia STAR de la IA en 60 s y en 2 min","Puedo explicar RAG con el ejemplo del chatbot","Puedo explicar embeddings, agente y MCP con una analogía","Revisé 5 minutos la web y el producto de la empresa","Tengo un rango salarial y una fecha de inicio","Elegí 2 o 3 preguntas para hacerle a HR","Audio, cámara, internet y un vaso de agua listos","Repasé los 6 temas prioritarios del aviso","Tengo clara la diferencia entre lo que hice en el trabajo y lo que practiqué","Hice al menos un ejercicio de LLMs y uno de MLOps"];
 let saved={};try{saved=JSON.parse(localStorage.getItem('ck-ai')||'{}')}catch(e){}
 const box=document.getElementById('ck');
 box.innerHTML=ck.map((t,i)=>`<label><input type="checkbox" id="ck${i}" ${saved[i]?'checked':''}><span>${esc(t)}</span></label>`).join('');

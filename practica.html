@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Práctica AI Engineer</title>
+<meta name="claude:search" content="Práctica en español para una entrevista de AI Engineer: repaso técnico y ejercicios con solución sobre IA en producción, Databricks y BI, MLOps, LLMs y embeddings, microservicios y plataformas de datos, con un proyecto integrador y un simulacro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--card:light-dark(#ffffff,#0b3242);--ink:light-dark(#06222e,#e6f4f9);--mute:light-dark(#3d5a66,#9fc0cc);--line:light-dark(#b9dbe6,#1b4a5c);--hot:#ff2e7e;--hotbg:light-dark(#ffe3ee,#3a1328);--ok:light-dark(#0b6e4f,#7fe0bd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.92em;background:light-dark(#eef7fa,#082a38);padding:1px 5px;border-radius:4px}
+pre{background:light-dark(#06222e,#021821);color:#dff1f7;padding:14px;border-radius:10px;font-size:13.5px;line-height:1.5}
+pre code{background:none;padding:0}
+html{scroll-padding-top:72px}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.1;font-weight:700}
+h1{font-size:clamp(32px,6vw,52px);margin:0 0 12px;line-height:1.05}
+h2{font-size:clamp(24px,3.4vw,32px);margin:0 0 6px}
+h3{font-size:19px;margin:22px 0 6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header{background:var(--ink);color:var(--bg);padding:40px 0 30px}
+header p{max-width:62ch;margin:0 0 10px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}}
+.pitch{background:var(--hot);color:#fff;border-radius:14px;padding:20px 22px}
+.pitch b{display:block;font-family:"Space Grotesk";font-size:20px;margin-bottom:6px}
+.pitch p{margin:0;opacity:1}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:10px 18px;max-width:1040px;margin:0 auto;white-space:nowrap}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:99px;border:1px solid var(--line);font-size:14px;background:var(--card)}
+nav a:hover,nav a:focus-visible{border-color:var(--hot);outline:none}
+@media(max-width:900px){nav{position:static}}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 4px;align-items:center}
+input[type=search]{flex:1 1 260px;font:16px Inter,sans-serif;padding:11px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+input[type=search]:focus{border-color:var(--hot);outline:none}
+button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+section a{color:inherit;text-decoration-color:var(--hot)}
+section{padding:34px 0 10px;border-top:1px solid var(--line)}
+section>.wrap>p.lead{color:var(--mute);margin:0 0 14px;max-width:70ch}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:0 18px}
+details[open]{border-color:var(--ink)}
+summary{cursor:pointer;padding:15px 0;font-weight:600;list-style:none;display:flex;gap:10px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font-family:"Space Grotesk";color:var(--hot);font-size:20px;line-height:1;flex:none;width:14px}
+details[open]>summary::before{content:"–"}
+summary:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:4px}
+.body{padding:0 0 16px}
+.body p{margin:8px 0;max-width:72ch}
+.body ul,.body ol{padding-left:20px;margin:8px 0;max-width:72ch}
+.body li{margin:4px 0}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:6px;margin-right:6px}
+.a{background:light-dark(#d8f3e8,#0e3b2f);color:var(--ok)}
+.q{background:light-dark(#e6f0ff,#14315a);color:light-dark(#1a4fa0,#a9c8ff)}
+.tip{border-left:4px solid var(--hot);background:var(--hotbg);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;max-width:72ch}
+.ana{border-left:4px solid var(--ink);padding:8px 14px;margin:12px 0;max-width:72ch;font-style:italic}
+.say{background:light-dark(#f2fafc,#072c3a);border:1px dashed var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;max-width:74ch}
+.steps{display:grid;gap:8px;margin:14px 0;counter-reset:s}
+.steps div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.steps div::before{counter-increment:s;content:counter(s);font:700 16px "Space Grotesk";background:var(--ink);color:var(--bg);border-radius:50%;width:28px;height:28px;display:grid;place-items:center}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:12px 0}
+.cols>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.cols b{font-family:"Space Grotesk";font-size:17px}
+table{border-collapse:collapse;width:100%;margin:10px 0;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Space Grotesk";font-size:15px}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check input{width:22px;height:22px;flex:none;accent-color:var(--hot);margin-top:2px}
+.hide{display:none!important}
+footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.sub{background:var(--bg)}.file{margin-bottom:0!important}.file+pre{margin-top:4px}.done{display:flex;gap:10px;align-items:center;margin-top:12px;cursor:pointer;font-weight:600}.done input{width:22px;height:22px;accent-color:var(--hot)}.ex.hecho>summary::after{content:"✓ hecho";margin-left:auto;color:var(--ok);font-size:13px;white-space:nowrap}header a,.lead a{color:inherit}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+
+<header>
+ <div class="wrap">
+  <h1>Práctica: los temas prioritarios, con las manos</h1>
+  <p>Aquí entiendes cada tema a fondo y lo haces tú. Intenta cada ejercicio antes de abrir la solución.</p>
+  <p>Qué decir en la entrevista está en la <a href="index.html#prioridades">guía</a>.</p>
+  <p id="progreso" aria-live="polite"></p>
+ </div>
+</header>
+
+<nav aria-label="Secciones"><div class="scroll">
+ <a href="index.html">← Guía</a><a href="#setup">Preparación</a><a href="#prod">IA en producción</a><a href="#datos">Databricks y BI</a><a href="#mlops">MLOps</a><a href="#llm">LLMs y embeddings</a><a href="#ms">Microservicios</a><a href="#plataforma">Datos a escala</a><a href="#proyecto">Proyecto</a><a href="#simulacro">Simulacro</a>
+</div></nav>
+
+<div class="wrap">
+ <div class="tools">
+  <input type="search" id="q" placeholder="Buscar un término: PSI, upsert, SSE…" aria-label="Buscar en la práctica">
+  <button id="openAll" type="button">Abrir todo</button>
+  <button id="closeAll" type="button">Cerrar todo</button>
+ </div>
+</div>
+
+<section id="setup"><div class="wrap">
+<h2>Antes de empezar</h2>
+<p class="lead">Todo es gratis y corre en tu máquina. Crea una carpeta nueva, fuera de este repositorio, con una subcarpeta por módulo.</p>
+<details><summary>Instalar el entorno (una sola vez)</summary><div class="body"><p>Necesitas Python 3, Node 20 o superior y <a href="https://ollama.com">Ollama</a>. En Ubuntu o Debian, instala antes el soporte de entornos virtuales.</p><pre><code>sudo apt install python3-venv          # solo Ubuntu/Debian
+python3 -m venv .venv
+source .venv/bin/activate
+pip install duckdb scikit-learn mlflow fastapi uvicorn numpy
+
+ollama pull embeddinggemma    # embeddings, ~620 MB
+ollama pull qwen2.5:1.5b      # modelo de texto, ~1 GB
+ollama pull llama3.2:1b       # respaldo, ~1.3 GB</code></pre><div class="tip"><b>Tip:</b> Docker solo hace falta para un ejercicio de microservicios, y Databricks solo para uno de datos.</div></div></details>
+<details><summary>Cómo sacarle provecho</summary><div class="body"><div class="steps"><div><span>Lee el repaso técnico del módulo.</span></div><div><span>Intenta el ejercicio sin mirar. Si te trabas, abre la pista.</span></div><div><span>Ejecuta tu código y compara con el resultado esperado.</span></div><div><span>Explícalo en voz alta en 60 segundos, como en la entrevista.</span></div></div><p>Si tienes poco tiempo: LLMs, luego IA en producción, luego MLOps.</p></div></details>
+</div></section>
+
+<section id="prod"><div class="wrap">
+<h2>1. Funcionalidades de IA en producción</h2>
+<p class="lead">Aviso: "Experience building AI-powered features in production applications".</p>
+<details><summary>Repaso: de la demo a producción</summary><div class="body"><p>Una demo funciona una vez. En producción tiene que aguantar fallos, abuso, costos y cambios de modelo.</p><pre><code>Navegador -&gt; Backend (auth, rate limit, timeout) -&gt; LLM
+                    |-&gt; fallback: otro modelo o un mensaje claro
+                    |-&gt; logs: latencia, tokens, modelo, versión del prompt</code></pre><div class="cols">
+<div><b>Fiabilidad</b><br>Timeouts, reintentos con límite, fallback y degradación elegante.</div>
+<div><b>Calidad</b><br>Evals antes de desplegar, validación de la salida y revisión humana donde importa.</div>
+<div><b>Costo y latencia</b><br>Streaming, caché, modelos chicos para tareas simples y máximo de tokens.</div>
+<div><b>Seguridad</b><br>Claves solo en el backend, límite de tamaño de entrada y permisos mínimos.</div>
+<div><b>Lanzamiento</b><br>Feature flag, despliegue a un porcentaje de usuarios y botón de apagado.</div>
+</div><div class="ana">Analogía: la demo es cocinar para un amigo. Producción es un restaurante lleno, con un plan para cuando se corta el gas.</div></div></details>
+<details class="ex" data-ex="prod-1"><summary><span class="tag q">E</span>Endpoint con streaming, timeout y fallback</summary><div class="body"><p>Escribe en Node, sin librerías, un <code>GET /chat?q=…</code> que llame a Ollama y envíe la respuesta por <b>SSE</b>. Requisitos:</p><ul><li>Si el modelo principal no responde a tiempo, usa uno de respaldo.</li><li>Si fallan los dos, envía un mensaje claro.</li><li>Si el usuario se desconecta, cancela la llamada.</li></ul><details class="sub"><summary>Pista</summary><div class="body"><p>Usa <code>AbortSignal.any</code> para combinar el timeout con la desconexión. Cada evento SSE es <code>data: …</code> seguido de una línea vacía. Ollama responde una línea JSON por fragmento.</p></div></details><details class="sub"><summary>Solución</summary><div class="body"><p class="file"><code>server.mjs</code></p><pre><code>// server.mjs — Node 20+ y Ollama. Sin dependencias.
+import http from 'node:http';
+
+const LLM = process.env.OLLAMA_URL ?? 'http://localhost:11434';
+const MODELOS = [process.env.MODELO ?? 'qwen2.5:1.5b', process.env.RESPALDO ?? 'llama3.2:1b'];
+const TIMEOUT = Number(process.env.TIMEOUT_MS ?? 20000);
+
+// Abre el stream. El timeout cubre solo la espera hasta que el modelo responde.
+async function abrir(model, prompt, cliente) {
+  const reloj = new AbortController();
+  const t = setTimeout(() =&gt; reloj.abort(), TIMEOUT);
+  try {
+    const r = await fetch(`${LLM}/api/generate`, {
+      method: 'POST',
+      body: JSON.stringify({ model, prompt, stream: true }),
+      signal: AbortSignal.any([reloj.signal, cliente]),
+    });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return r.body;
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+http.createServer(async (req, res) =&gt; {
+  const url = new URL(req.url, 'http://x');
+  if (url.pathname !== '/chat') return res.writeHead(404).end();
+  const prompt = url.searchParams.get('q') ?? 'Hola';
+
+  res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache' });
+  const enviar = (data) =&gt; res.write(`data: ${JSON.stringify(data)}\n\n`);
+
+  // Si el usuario cierra la pestaña, se corta la llamada y dejas de pagar tokens.
+  const cliente = new AbortController();
+  res.on('close', () =&gt; cliente.abort());
+
+  for (const model of MODELOS) {
+    let enviados = 0;
+    try {
+      const body = await abrir(model, prompt, cliente.signal);
+      let resto = '';
+      for await (const trozo of body.pipeThrough(new TextDecoderStream())) {
+        const lineas = (resto + trozo).split('\n');
+        resto = lineas.pop();            // la última puede venir cortada
+        for (const l of lineas) {
+          const j = JSON.parse(l);
+          if (j.response) { enviar({ token: j.response }); enviados++; }
+        }
+      }
+      enviar({ fin: true, model });
+      return res.end();
+    } catch (e) {
+      console.error(model, e.message);
+      if (enviados || cliente.signal.aborted) break;   // no mezclar dos respuestas
+    }
+  }
+  enviar({ error: 'No pude responder. Intenta de nuevo.' });
+  res.end();
+}).listen(3000, () =&gt; console.log('http://localhost:3000/chat?q=hola'));</code></pre><p>Córrelo con <code>node server.mjs</code>.</p></div></details><details class="sub"><summary>Resultado esperado</summary><div class="body"><p><code>curl -N "http://localhost:3000/chat?q=di%20hola"</code> muestra los tokens a medida que llegan. El texto varía.</p><pre><code>data: {"token":"¡"}
+data: {"token":"Hola"}
+...
+data: {"fin":true,"model":"qwen2.5:1.5b"}</code></pre><p>Prueba el fallback con <code>MODELO=no-existe node server.mjs</code>: termina con <code>"model":"llama3.2:1b"</code>. Con <code>OLLAMA_URL=http://127.0.0.1:1</code> recibes el mensaje de error.</p></div></details><label class="done"><input type="checkbox" data-done="prod-1"><span>Lo hice y lo puedo explicar</span></label></div></details>
+<details class="ex" data-ex="prod-2"><summary><span class="tag q">E</span>Validar el JSON que devuelve un LLM</summary><div class="body"><p>Un modelo clasifica tickets y debe devolver <code>{"categoria":"facturacion|tecnico|otro","prioridad":1-3}</code>. A veces agrega texto o inventa valores. Escribe <code>parsear</code> y <code>clasificar</code>: valida, reintenta una vez y, si no, devuelve un valor seguro marcado para revisión.</p><details class="sub"><summary>Pista</summary><div class="body"><p>Separa dos cosas: extraer el JSON y validar sus campos. Recibe la función que llama al LLM como parámetro, así puedes testear sin modelo.</p></div></details><details class="sub"><summary>Solución</summary><div class="body"><p class="file"><code>validar.mjs</code></p><pre><code>// validar.mjs — nunca confíes en el JSON que devuelve un modelo
+const CATEGORIAS = ['facturacion', 'tecnico', 'otro'];
+
+export function parsear(texto) {
+  const m = texto.match(/\{[\s\S]*\}/);          // ignora texto y ``` alrededor
+  if (!m) return { ok: false, error: 'sin JSON' };
+  let d;
+  try { d = JSON.parse(m[0]); } catch { return { ok: false, error: 'JSON inválido' }; }
+  if (!CATEGORIAS.includes(d.categoria)) return { ok: false, error: 'categoría desconocida' };
+  if (!Number.isInteger(d.prioridad) || d.prioridad &lt; 1 || d.prioridad &gt; 3)
+    return { ok: false, error: 'prioridad fuera de rango' };
+  return { ok: true, datos: { categoria: d.categoria, prioridad: d.prioridad } };
+}
+
+// Reintenta una vez diciéndole al modelo qué falló; si no, valor seguro.
+export async function clasificar(llamarLLM, ticket) {
+  let prompt = `Clasifica el ticket. Responde solo JSON: {"categoria":"${CATEGORIAS.join('|')}","prioridad":1-3}\nTicket: ${ticket}`;
+  for (let intento = 0; intento &lt; 2; intento++) {
+    const r = parsear(await llamarLLM(prompt));
+    if (r.ok) return r.datos;
+    prompt += `\nTu respuesta anterior falló: ${r.error}. Devuelve solo el JSON.`;
+  }
+  return { categoria: 'otro', prioridad: 2, revisar: true };
+}</code></pre><p class="file"><code>validar.test.mjs</code></p><pre><code>import test from 'node:test';
+import assert from 'node:assert/strict';
+import { parsear, clasificar } from './validar.mjs';
+
+test('JSON con texto alrededor', () =&gt; {
+  assert.equal(parsear('Claro:\n```json\n{"categoria":"tecnico","prioridad":1}\n```').ok, true);
+});
+test('rechaza basura', () =&gt; {
+  assert.equal(parsear('no sé').error, 'sin JSON');
+  assert.equal(parsear('{categoria: tecnico}').error, 'JSON inválido');
+  assert.equal(parsear('{"categoria":"ventas","prioridad":1}').error, 'categoría desconocida');
+  assert.equal(parsear('{"categoria":"otro","prioridad":"1"}').error, 'prioridad fuera de rango');
+});
+test('reintenta y se recupera', async () =&gt; {
+  const salidas = ['ups', '{"categoria":"facturacion","prioridad":3}'];
+  assert.deepEqual(await clasificar(async () =&gt; salidas.shift(), 'x'), { categoria: 'facturacion', prioridad: 3 });
+});
+test('valor seguro si todo falla', async () =&gt; {
+  assert.equal((await clasificar(async () =&gt; 'ups', 'x')).revisar, true);
+});</code></pre></div></details><details class="sub"><summary>Resultado esperado</summary><div class="body"><p><code>node --test validar.test.mjs</code> muestra <code>pass 4</code> y <code>fail 0</code>.</p></div></details><label class="done"><input type="checkbox" data-done="prod-2"><span>Lo hice y lo puedo explicar</span></label></div></details>
+<details><summary>Errores comunes y tips</summary><div class="body"><ul><li>Poner la API key en el frontend. Siempre va en el backend.</li><li>No definir timeout: una llamada colgada bloquea al usuario.</li><li>Reintentar sin límite: multiplica el costo y empeora la caída.</li><li>Cambiar un prompt sin correr evals.</li><li>Loguear datos personales en las trazas.</li></ul></div></details>
+<details><summary>Cómo contarlo en la entrevista</summary><div class="body"><div class="say">"En producción trato al modelo como una dependencia externa que puede fallar: timeout, fallback, validación de la salida y logs. Lo practiqué en un proyecto personal con Node y streaming. Lo que ya traigo del trabajo es React, Node y haber usado un agente de IA en una migración real."</div><div class="tip"><b>Tip:</b> di "lo practiqué" solo después de hacer los ejercicios. Si no lo has usado en el trabajo, dilo.</div></div></details>
+</div></section>
+
+<section id="datos"><div class="wrap">
+<h2>2. Databricks, data warehouses y BI</h2>
+<p class="lead">Aviso: "Familiarity with Databricks, data warehouses, or BI tools".</p>
+<details><summary>Repaso: del dato crudo al dashboard</summary><div class="body"><pre><code>Fuentes (APIs, BD, archivos)
+   -&gt; BRONZE  crudo, sin tocar
+   -&gt; SILVER  limpio, con tipos y sin duplicados
+   -&gt; GOLD    agregado para el negocio
+   -&gt; BI      Power BI, Tableau, Looker</code></pre><div class="cols">
+<div><b>Warehouse</b><br>SQL sobre datos estructurados. Snowflake, BigQuery, Redshift.</div>
+<div><b>Lakehouse</b><br>Archivos baratos con tablas confiables encima. Databricks con Delta Lake.</div>
+<div><b>Delta Lake</b><br>Formato de tabla con transacciones ACID e historial de versiones.</div>
+<div><b>Unity Catalog</b><br>Permisos, linaje y catálogo. Los nombres son <code>catálogo.esquema.tabla</code>.</div>
+</div><h3>Modelo estrella</h3><p>Una tabla de <b>hechos</b> (ventas: montos y claves) rodeada de <b>dimensiones</b> (cliente, producto, fecha). Es lo que las herramientas de BI consultan mejor.</p><h3>OLTP y OLAP</h3><p><b>OLTP</b> es la base de la app: muchas operaciones pequeñas. <b>OLAP</b> es el warehouse: pocas consultas que leen millones de filas.</p><div class="ana">Analogía: bronze es el mercado tal cual llega, silver son los ingredientes lavados y gold es el plato servido.</div></div></details>
+<details class="ex" data-ex="datos-1"><summary><span class="tag q">E</span>Pipeline bronze → silver → gold con DuckDB</summary><div class="body"><p>Guarda estos datos como <code>pedidos.csv</code> y arma las tres capas. Gold son las ventas <b>pagadas</b> por mes y país. Busca los problemas antes de escribir código.</p><p class="file"><code>pedidos.csv</code></p><pre><code>pedido_id,fecha,cliente,pais,monto,estado
+1,2026-01-05,ana,PE,120.50,pagado
+2,2026-01-17,luis,CO,80,pagado
+2,2026-01-17,luis,CO,80,pagado
+3,2026-02-02,Ana ,pe,45.00,pagado
+4,2026-02-10,marta,MX,,pagado
+5,2026-02-21,luis,CO,200,cancelado
+6,2026-03-03,marta,MX,310.00,pagado
+7,2026-03-15,ana,PE,99.90,pagado
+8,2026-03-28,pedro,MX,150,pagado</code></pre><details class="sub"><summary>Pista</summary><div class="body"><p>Hay un duplicado, un monto vacío, espacios y mayúsculas mezcladas, y un pedido cancelado. En bronze lee todo como texto (<code>all_varchar=true</code>).</p></div></details><details class="sub"><summary>Solución</summary><div class="body"><p class="file"><code>medallion.py</code></p><pre><code># medallion.py — pip install duckdb
+import duckdb
+
+con = duckdb.connect('tienda.duckdb')
+
+# BRONZE: crudo, todo como texto, tal como llegó
+con.sql("""CREATE OR REPLACE TABLE bronze AS
+  SELECT * FROM read_csv('pedidos.csv', all_varchar=true)""")
+
+# SILVER: tipos correctos, texto normalizado, sin duplicados ni montos vacíos
+con.sql("""CREATE OR REPLACE TABLE silver AS
+  SELECT DISTINCT
+    CAST(pedido_id AS INTEGER)      AS pedido_id,
+    CAST(fecha AS DATE)             AS fecha,
+    lower(trim(cliente))            AS cliente,
+    upper(trim(pais))               AS pais,
+    CAST(monto AS DECIMAL(10,2))    AS monto,
+    estado
+  FROM bronze
+  WHERE monto IS NOT NULL""")
+
+# GOLD: listo para negocio y BI
+con.sql("""CREATE OR REPLACE TABLE gold_ventas_mes AS
+  SELECT strftime(fecha, '%Y-%m') AS mes, pais,
+         count(*) AS pedidos, sum(monto) AS ventas
+  FROM silver
+  WHERE estado = 'pagado'
+  GROUP BY ALL""")
+
+for t in ('bronze', 'silver'):
+    print(t, con.execute(f"SELECT count(*) FROM {t}").fetchall()[0][0])
+con.sql('SELECT * FROM gold_ventas_mes ORDER BY mes, pais').show()</code></pre></div></details><details class="sub"><summary>Resultado esperado</summary><div class="body"><pre><code>bronze 9
+silver 7
+
+mes      pais  pedidos  ventas
+2026-01  CO    1         80.00
+2026-01  PE    1        120.50
+2026-02  PE    1         45.00
+2026-03  MX    2        460.00
+2026-03  PE    1         99.90</code></pre></div></details><label class="done"><input type="checkbox" data-done="datos-1"><span>Lo hice y lo puedo explicar</span></label></div></details>
+<details class="ex" data-ex="datos-2"><summary><span class="tag q">E</span>SQL analítico con window functions</summary><div class="body"><p>Sobre la tabla <code>silver</code>: (1) el gasto acumulado de cada cliente y la diferencia con su pedido anterior; (2) el pedido más grande de cada país.</p><details class="sub"><summary>Pista</summary><div class="body"><p><code>sum() OVER (PARTITION BY … ORDER BY …)</code>, <code>lag()</code> y <code>row_number()</code>. <code>QUALIFY</code> filtra sobre el resultado de una ventana.</p></div></details><details class="sub"><summary>Solución</summary><div class="body"><p class="file"><code>ventanas.py</code></p><pre><code># ventanas.py — usa la tabla silver del ejercicio anterior
+import duckdb
+
+con = duckdb.connect('tienda.duckdb', read_only=True)
+
+print('Acumulado por cliente y diferencia con su pedido anterior')
+con.sql("""
+  SELECT cliente, fecha, monto,
+         sum(monto) OVER w                AS acumulado,
+         monto - lag(monto) OVER w        AS vs_anterior
+  FROM silver
+  WHERE estado = 'pagado'
+  WINDOW w AS (PARTITION BY cliente ORDER BY fecha)
+  ORDER BY cliente, fecha""").show()
+
+print('El pedido más grande de cada país')
+con.sql("""
+  SELECT pais, cliente, monto
+  FROM silver
+  WHERE estado = 'pagado'
+  QUALIFY row_number() OVER (PARTITION BY pais ORDER BY monto DESC) = 1
+  ORDER BY pais""").show()</code></pre></div></details><details class="sub"><summary>Resultado esperado</summary><div class="body"><pre><code>cliente  fecha        monto   acumulado  vs_anterior
+ana      2026-01-05  120.50     120.50         NULL
+ana      2026-02-02   45.00     165.50       -75.50
+ana      2026-03-15   99.90     265.40        54.90
+luis     2026-01-17   80.00      80.00         NULL
+marta    2026-03-03  310.00     310.00         NULL
+pedro    2026-03-28  150.00     150.00         NULL
+
+pais  cliente  monto
+CO    luis      80.00
+MX    marta    310.00
+PE    ana      120.50</code></pre></div></details><label class="done"><input type="checkbox" data-done="datos-2"><span>Lo hice y lo puedo explicar</span></label></div></details>
+<details class="ex" data-ex="datos-3"><summary><span class="tag q">E</span>Lo mismo en Databricks con PySpark</summary><div class="body"><p>Crea una cuenta en <b>Databricks Free Edition</b> (es gratis, solo serverless, con cuotas y sin uso comercial). Crea el volumen <code>datos</code> en <code>workspace.default</code>, sube <code>pedidos.csv</code> y repite el pipeline en un notebook.</p><details class="sub"><summary>Pista</summary><div class="body"><p>Los nombres cambian poco: <code>trim</code>, <code>upper</code> y <code>cast</code> son funciones de <code>pyspark.sql.functions</code>, y <code>saveAsTable</code> crea una tabla Delta.</p></div></details><details class="sub"><summary>Solución</summary><div class="body"><p class="file"><code>databricks.py</code></p><pre><code># Notebook en Databricks Free Edition (spark ya existe en el notebook)
+from pyspark.sql import functions as F
+
+# Sube pedidos.csv a un volumen desde Catalog y ajusta la ruta
+bronze = spark.read.option("header", True).csv("/Volumes/workspace/default/datos/pedidos.csv")
+bronze.write.mode("overwrite").saveAsTable("bronze_pedidos")
+
+silver = (spark.table("bronze_pedidos")
+    .where(F.col("monto").isNotNull())
+    .select(
+        F.col("pedido_id").cast("int"),
+        F.to_date("fecha").alias("fecha"),
+        F.lower(F.trim("cliente")).alias("cliente"),
+        F.upper(F.trim("pais")).alias("pais"),
+        F.col("monto").cast("decimal(10,2)"),
+        "estado")
+    .dropDuplicates())
+silver.write.mode("overwrite").saveAsTable("silver_pedidos")   # tabla Delta
+
+gold = (silver.where("estado = 'pagado'")
+    .groupBy(F.date_format("fecha", "yyyy-MM").alias("mes"), "pais")
+    .agg(F.count("*").alias("pedidos"), F.sum("monto").alias("ventas")))
+gold.write.mode("overwrite").saveAsTable("gold_ventas_mes")
+display(gold.orderBy("mes", "pais"))</code></pre><div class="tip"><b>Nota:</b> este código no se ha ejecutado en un workspace. Si algo difiere, revisa la ruta del volumen.</div></div></details><details class="sub"><summary>Resultado esperado</summary><div class="body"><p>Las mismas cinco filas de gold que en el ejercicio con DuckDB. Después prueba <code>DESCRIBE HISTORY silver_pedidos</code> en una celda SQL para ver el versionado de Delta.</p></div></details><label class="done"><input type="checkbox" data-done="datos-3"><span>Lo hice y lo puedo explicar</span></label></div></details>
+<details><summary>Errores comunes y tips</summary><div class="body"><ul><li>Limpiar sobre bronze. Bronze se conserva tal cual para poder reprocesar.</li><li>Usar float para dinero. Usa <code>DECIMAL</code>.</li><li>Conectar el dashboard a datos sin limpiar.</li><li>Decir "sé Databricks" tras un notebook. Di que conoces los conceptos y lo practicaste.</li></ul></div></details>
+<details><summary>Cómo contarlo en la entrevista</summary><div class="body"><div class="say">"No he usado Databricks en el trabajo. Entiendo el modelo lakehouse y las capas bronze, silver y gold, y armé ese pipeline por mi cuenta. Mi puente es que ya trabajo con APIs que producen y consumen esos datos."</div><div class="tip"><b>Tip:</b> di "lo practiqué" solo después de hacer los ejercicios. Si no lo has usado en el trabajo, dilo.</div></div></details>
+</div></section>
+
+<section id="mlops"><div class="wrap">
+<h2>3. MLOps: ciclo de vida, versiones y monitoreo</h2>
+<p class="lead">Aviso: "Experience with MLOps practices (model lifecycle management, monitoring, versioning)".</p>
+<details><summary>Repaso: qué se versiona y qué se vigila</summary><div class="body"><pre><code>datos -&gt; entrenar -&gt; evaluar -&gt; registrar -&gt; desplegar -&gt; monitorear
+  ^                                                          |
+  +------------------- reentrenar &lt;--------------------------+</code></pre><p>Para reproducir un modelo se versionan <b>código, datos, parámetros y entorno</b>.</p><p>En el <b>Model Registry</b> de MLflow cada modelo tiene versiones numeradas. Un <b>alias</b> como <code>champion</code> apunta a una de ellas. La app carga <code>models:/cancer@champion</code>, así promover o revertir es mover el alias, sin tocar código. Las antiguas etapas Staging y Production están deprecadas.</p><div class="cols">
+<div><b>Sistema</b><br>Latencia, errores, uso de CPU o GPU y costo.</div>
+<div><b>Datos</b><br>Nulos, rangos y data drift.</div>
+<div><b>Modelo</b><br>Métricas reales cuando llega la verdad. En LLMs: evals y votos.</div>
+</div><h3>Estrategias de despliegue</h3><p><b>Shadow</b>: el modelo nuevo recibe tráfico pero no responde al usuario. <b>Canary</b>: atiende a un porcentaje pequeño. <b>A/B</b>: se comparan dos versiones con métricas de negocio.</p><div class="ana">Analogía: el registry es Git para modelos y el alias es la rama que está en producción.</div></div></details>
+<details class="ex" data-ex="mlops-1"><summary><span class="tag q">E</span>Entrenar, registrar y comparar</summary><div class="body"><p>Con el dataset de cáncer de mama de scikit-learn, entrena una línea base que siempre predice la clase más común y una regresión logística. Registra parámetros, métricas y modelos en MLflow.</p><details class="sub"><summary>Pista</summary><div class="body"><p>Usa <code>sqlite:///mlflow.db</code> como tracking URI, un <code>start_run</code> por modelo y <code>registered_model_name</code> para crear versiones.</p></div></details><details class="sub"><summary>Solución</summary><div class="body"><p class="file"><code>entrenar.py</code></p><pre><code># entrenar.py — pip install mlflow scikit-learn
+import mlflow
+from mlflow.models import infer_signature
+from sklearn.datasets import load_breast_cancer
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import f1_score, recall_score
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.dummy import DummyClassifier
+
+mlflow.set_tracking_uri('sqlite:///mlflow.db')
+mlflow.set_experiment('cancer')
+
+X, y = load_breast_cancer(return_X_y=True)
+Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.25, random_state=42, stratify=y)
+
+CANDIDATOS = {                                # versión 1: línea base; versión 2: mejor
+    'linea-base': DummyClassifier(strategy='most_frequent'),
+    'logistica': make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)),
+}
+for nombre, modelo in CANDIDATOS.items():
+    with mlflow.start_run(run_name=nombre):
+        modelo.fit(Xtr, ytr)
+        pred = modelo.predict(Xte)
+        metricas = {'f1': f1_score(yte, pred), 'recall': recall_score(yte, pred)}
+        mlflow.log_param('tipo', nombre)
+        mlflow.log_metrics(metricas)
+        mlflow.sklearn.log_model(modelo, name='modelo', registered_model_name='cancer',
+                                 signature=infer_signature(Xtr, pred))
+        print(nombre, {k: round(v, 3) for k, v in metricas.items()})</code></pre><p>Explora los runs con <code>mlflow ui --backend-store-uri sqlite:///mlflow.db</code>.</p></div></details><details class="sub"><summary>Resultado esperado</summary><div class="body"><pre><code>linea-base {'f1': 0.773, 'recall': 1.0}
+logistica {'f1': 0.989, 'recall': 0.989}</code></pre><div class="tip"><b>Para pensar:</b> la línea base tiene recall 1.0 sin aprender nada. Por eso nunca se mira una sola métrica.</div></div></details><label class="done"><input type="checkbox" data-done="mlops-1"><span>Lo hice y lo puedo explicar</span></label></div></details>
+<details class="ex" data-ex="mlops-2"><summary><span class="tag q">E</span>Promover y revertir con alias</summary><div class="body"><p>Pon la versión 1 como <code>champion</code>. Luego promueve la mejor versión, solo si supera a la actual. Por último, vuelve atrás.</p><details class="sub"><summary>Pista</summary><div class="body"><p><code>set_registered_model_alias</code> y <code>get_model_version_by_alias</code>. Guarda un alias <code>anterior</code> antes de mover <code>champion</code>.</p></div></details><details class="sub"><summary>Solución</summary><div class="body"><p class="file"><code>promover.py</code></p><pre><code># promover.py — alias para promover y revertir
+#   python promover.py 1         pone la versión 1 como champion
+#   python promover.py           promueve la mejor, solo si supera a la actual
+#   python promover.py rollback  vuelve a la anterior
+import sys
+import mlflow
+from mlflow import MlflowClient
+
+mlflow.set_tracking_uri('sqlite:///mlflow.db')
+client = MlflowClient()
+
+def f1(version):
+    return client.get_run(version.run_id).data.metrics['f1']
+
+def champion():
+    try:
+        return client.get_model_version_by_alias('cancer', 'champion')
+    except mlflow.MlflowException:
+        return None
+
+def promover(version):
+    actual = champion()
+    if actual:                                       # guarda a dónde volver
+        client.set_registered_model_alias('cancer', 'anterior', actual.version)
+    client.set_registered_model_alias('cancer', 'champion', version)
+
+args = sys.argv[1:]
+if args == ['rollback']:
+    promover(client.get_model_version_by_alias('cancer', 'anterior').version)
+elif args:
+    promover(args[0])
+else:
+    mejor = max(client.search_model_versions("name='cancer'"), key=f1)
+    actual = champion()
+    if actual is None or f1(mejor) &gt; f1(actual):
+        promover(mejor.version)
+
+v = champion()
+print(f'champion = versión {v.version}, f1={f1(v):.3f}')</code></pre></div></details><details class="sub"><summary>Resultado esperado</summary><div class="body"><pre><code>$ python promover.py 1
+champion = versión 1, f1=0.773
+$ python promover.py
+champion = versión 2, f1=0.989
+$ python promover.py rollback
+champion = versión 1, f1=0.773</code></pre></div></details><label class="done"><input type="checkbox" data-done="mlops-2"><span>Lo hice y lo puedo explicar</span></label></div></details>
+<details class="ex" data-ex="mlops-3"><summary><span class="tag q">E</span>Detectar data drift con PSI</summary><div class="body"><p>Tu modelo se entrenó con tickets de compra con media 100. Implementa el <b>PSI</b> (Population Stability Index) y clasifica tres semanas: normal, subida leve y campaña.</p><details class="sub"><summary>Pista</summary><div class="body"><p>Calcula los deciles con los datos de entrenamiento, mide qué proporción cae en cada tramo y suma <code>(actual - base) * ln(actual / base)</code>. Regla común: menos de 0.1 está bien; más de 0.25, alerta.</p></div></details><details class="sub"><summary>Solución</summary><div class="body"><p class="file"><code>drift.py</code></p><pre><code># drift.py — pip install numpy
+import numpy as np
+
+def psi(base, actual, bins=10):
+    """Population Stability Index: cuánto cambió la distribución."""
+    cortes = np.quantile(base, np.linspace(0, 1, bins + 1))[1:-1]
+    def proporciones(x):
+        cuenta = np.bincount(np.searchsorted(cortes, x), minlength=bins)
+        return np.clip(cuenta / len(x), 1e-6, None)
+    b, a = proporciones(base), proporciones(actual)
+    return float(np.sum((a - b) * np.log(a / b)))
+
+rng = np.random.default_rng(42)
+entrenamiento = rng.normal(100, 15, 5000)        # ticket promedio al entrenar
+casos = {
+    'semana normal': rng.normal(100, 15, 1000),
+    'sube un poco':  rng.normal(106, 15, 1000),
+    'campaña':       rng.normal(130, 25, 1000),
+}
+for nombre, datos in casos.items():
+    v = psi(entrenamiento, datos)
+    estado = 'OK' if v &lt; 0.1 else 'VIGILAR' if v &lt; 0.25 else 'ALERTA'
+    print(f'{nombre:14} PSI={v:.3f}  {estado}')</code></pre></div></details><details class="sub"><summary>Resultado esperado</summary><div class="body"><pre><code>semana normal  PSI=0.009  OK
+sube un poco   PSI=0.197  VIGILAR
+campaña        PSI=1.837  ALERTA</code></pre><div class="tip"><b>Tip:</b> drift no significa reentrenar ya. Primero averigua la causa: una campaña, un bug o un cambio real.</div></div></details><label class="done"><input type="checkbox" data-done="mlops-3"><span>Lo hice y lo puedo explicar</span></label></div></details>
+<details><summary>Errores comunes y tips</summary><div class="body"><ul><li>Calcular el escalado con todos los datos antes de separar train y test (data leakage). El <code>Pipeline</code> lo evita.</li><li>Guardar modelos como archivos sueltos con nombres como <code>final_v2</code>.</li><li>Monitorear solo que el servidor responda, no la calidad.</li><li>Cargar modelos de origen desconocido: algunos formatos ejecutan código al abrirse.</li></ul></div></details>
+<details><summary>Cómo contarlo en la entrevista</summary><div class="body"><div class="say">"MLOps es poder responder qué modelo está en producción, con qué datos se entrenó, cómo va y cómo volver atrás. Lo practiqué con MLflow y alias. No lo he operado en el trabajo, pero sí conozco CI/CD y revisión de cambios, que es la misma disciplina."</div><div class="tip"><b>Tip:</b> di "lo practiqué" solo después de hacer los ejercicios. Si no lo has usado en el trabajo, dilo.</div></div></details>
+</div></section>
+
+<section id="llm"><div class="wrap">
+<h2>4. LLMs, embeddings y GenAI</h2>
+<p class="lead">Aviso: "Exposure to LLMs, embeddings, or generative AI applications".</p>
+<details><summary>Repaso: cómo funciona un RAG</summary><div class="body"><pre><code>INDEXAR (una vez)     documentos -&gt; chunks -&gt; embeddings -&gt; índice
+CONSULTAR (cada vez)  pregunta -&gt; embedding -&gt; top-k -&gt; prompt + contexto -&gt; LLM</code></pre><p>Un <b>embedding</b> es un vector que representa significado. La <b>similitud coseno</b> mide el ángulo entre dos vectores: más cerca de 1, más parecidos.</p><p>Un RAG falla en dos lugares distintos y se miden por separado: <b>retrieval</b> (¿trajo el documento correcto?, con recall@k) y <b>generación</b> (¿la respuesta es fiel al contexto?).</p><div class="cols">
+<div><b>Prompt</b><br>Cambias instrucciones. Barato y rápido.</div>
+<div><b>RAG</b><br>Agregas conocimiento propio y actualizado.</div>
+<div><b>Fine-tuning</b><br>Cambias el comportamiento o el formato del modelo.</div>
+</div></div></details>
+<details class="ex" data-ex="llm-1"><summary><span class="tag q">E</span>Similitud coseno a mano</summary><div class="body"><p>Implementa el coseno sin librerías y ordena cuatro palabras por cercanía a "perro". Vectores <code>[animal, dinero, tecnología]</code>: perro [0.9, 0, 0.1], cachorro [0.8, 0.1, 0], factura [0, 0.9, 0.2], servidor [0.1, 0.2, 0.9].</p><details class="sub"><summary>Pista</summary><div class="body"><p>Producto punto dividido por el producto de las longitudes de los vectores.</p></div></details><details class="sub"><summary>Solución</summary><div class="body"><p class="file"><code>coseno.py</code></p><pre><code># coseno.py — sin librerías
+from math import sqrt
+
+def coseno(a, b):
+    punto = sum(x * y for x, y in zip(a, b))
+    return punto / (sqrt(sum(x * x for x in a)) * sqrt(sum(y * y for y in b)))
+
+# Vectores de juguete: [animal, dinero, tecnología]
+docs = {
+    'perro':    [0.9, 0.0, 0.1],
+    'cachorro': [0.8, 0.1, 0.0],
+    'factura':  [0.0, 0.9, 0.2],
+    'servidor': [0.1, 0.2, 0.9],
+}
+consulta = docs['perro']
+for nombre, v in sorted(docs.items(), key=lambda kv: -coseno(consulta, kv[1])):
+    print(f'{nombre:9} {coseno(consulta, v):.2f}')</code></pre></div></details><details class="sub"><summary>Resultado esperado</summary><div class="body"><pre><code>perro     1.00
+cachorro  0.99
+servidor  0.21
+factura   0.02</code></pre></div></details><label class="done"><input type="checkbox" data-done="llm-1"><span>Lo hice y lo puedo explicar</span></label></div></details>
+<details class="ex" data-ex="llm-2"><summary><span class="tag q">E</span>Mini RAG con embeddings locales</summary><div class="body"><p>Responde preguntas sobre los documentos de una empresa ficticia. Debe citar fuentes y decir "No lo sé" cuando nada se parece.</p><p class="file"><code>docs.py</code></p><pre><code># docs.py — la base de conocimiento de una empresa ficticia
+DOCS = {
+    'clave':       'Para recuperar tu contraseña entra a Ajustes, Seguridad y pulsa Restablecer. El enlace vence en 30 minutos.',
+    'factura':     'Las facturas se emiten el día 1 de cada mes y se descargan en Cuenta, Facturación.',
+    'reembolso':   'Puedes pedir un reembolso dentro de los 14 días posteriores al cobro. Demora 5 días hábiles.',
+    'exportar':    'Para exportar tus datos ve a Reportes y elige CSV o Excel. El máximo es 50 000 filas.',
+    'usuarios':    'Solo un administrador puede invitar usuarios nuevos desde la pantalla Equipo.',
+    'api':         'La API permite 100 solicitudes por minuto. Si la superas recibirás el código 429.',
+    'caida':       'El estado del servicio y las interrupciones se publican en la página de status.',
+    'baja':        'Para cancelar la suscripción ve a Cuenta, Plan. Conservas el acceso hasta fin de ciclo.',
+}</code></pre><details class="sub"><summary>Pista</summary><div class="body"><p>Usa <code>/api/embed</code> y <code>/api/generate</code> de Ollama. Para el "No lo sé", pon un umbral de similitud en el código: los modelos pequeños deciden mal si tienen o no la respuesta.</p></div></details><details class="sub"><summary>Solución</summary><div class="body"><p class="file"><code>rag.py</code></p><pre><code># rag.py — Ollama local: ollama pull embeddinggemma &amp;&amp; ollama pull qwen2.5:1.5b
+import json, os, sys, urllib.request
+from math import sqrt
+from docs import DOCS
+
+URL = os.getenv('OLLAMA_URL', 'http://localhost:11434')
+EMBEDDINGS = os.getenv('EMBEDDINGS', 'embeddinggemma')
+MODELO = os.getenv('MODELO', 'qwen2.5:1.5b')
+# Cada modelo de embeddings pide sus prefijos: (documento, consulta)
+PREFIJOS = {'embeddinggemma': ('title: none | text: ', 'task: search result | query: '),
+            'nomic-embed-text': ('search_document: ', 'search_query: ')}
+
+def post(ruta, cuerpo):
+    req = urllib.request.Request(URL + ruta, json.dumps(cuerpo).encode(), {'Content-Type': 'application/json'})
+    with urllib.request.urlopen(req, timeout=180) as r:
+        return json.load(r)
+
+def embed(textos, consulta=False):
+    prefijo = PREFIJOS.get(EMBEDDINGS, ('', ''))[consulta]
+    return post('/api/embed', {'model': EMBEDDINGS,
+                               'input': [prefijo + t for t in textos]})['embeddings']
+
+def coseno(a, b):
+    return sum(x * y for x, y in zip(a, b)) / (sqrt(sum(x * x for x in a)) * sqrt(sum(y * y for y in b)))
+
+ids = list(DOCS)
+INDICE = dict(zip(ids, embed([DOCS[i] for i in ids])))
+
+UMBRAL = 0.25   # calibrado para embeddinggemma
+
+def buscar(pregunta, k=3):
+    q = embed([pregunta], consulta=True)[0]
+    return sorted(ids, key=lambda i: -coseno(q, INDICE[i]))[:k]
+
+def responder(pregunta):
+    fuentes = buscar(pregunta)
+    q = embed([pregunta], consulta=True)[0]
+    if coseno(q, INDICE[fuentes[0]]) &lt; UMBRAL:     # nada se parece: no llames al LLM
+        return 'No lo sé.', []
+    contexto = '\n'.join(f'[{i}] {DOCS[i]}' for i in fuentes)
+    prompt = ('Eres el asistente de soporte. Contesta la pregunta en español, en una o dos frases, '
+              'usando solo la información del contexto.\n\n'
+              f'Contexto:\n{contexto}\n\nPregunta: {pregunta}\nRespuesta:')
+    r = post('/api/generate', {'model': MODELO, 'prompt': prompt, 'stream': False,
+                               'options': {'temperature': 0}})
+    return r['response'].strip(), fuentes
+
+if __name__ == '__main__':
+    texto, fuentes = responder(' '.join(sys.argv[1:]) or 'olvidé mi clave, ¿qué hago?')
+    print(texto, '\nFuentes:', fuentes)</code></pre></div></details><details class="sub"><summary>Resultado esperado</summary><div class="body"><p><code>python rag.py "olvidé mi clave, ¿qué hago?"</code> explica cómo restablecerla y lista <code>['clave', 'baja', 'factura']</code>. <code>python rag.py "¿tienen oficina en Lima?"</code> responde <code>No lo sé.</code> El texto exacto varía.</p><div class="tip"><b>Observa:</b> con "me sale error 429" el modelo pequeño puede afirmar que "ya superaste tu límite" en vez de explicar el límite. Recuperar bien no garantiza responder bien.</div></div></details><label class="done"><input type="checkbox" data-done="llm-2"><span>Lo hice y lo puedo explicar</span></label></div></details>
+<details class="ex" data-ex="llm-3"><summary><span class="tag q">E</span>Medir el buscador con recall@k</summary><div class="body"><p>Crea 8 preguntas escritas como las haría un usuario, con el documento esperado. Calcula recall@1 y recall@3. Luego cambia el modelo de embeddings y compara.</p><details class="sub"><summary>Pista</summary><div class="body"><p>recall@k es la proporción de preguntas cuyo documento correcto está entre los k primeros. No repitas las palabras del documento en la pregunta.</p></div></details><details class="sub"><summary>Solución</summary><div class="body"><p class="file"><code>evaluar.py</code></p><pre><code># evaluar.py — ¿el buscador trae el documento correcto?
+from rag import buscar
+
+CASOS = [
+    ('olvidé mi clave', 'clave'),
+    ('¿dónde bajo el comprobante de pago?', 'factura'),
+    ('quiero que me devuelvan la plata', 'reembolso'),
+    ('necesito sacar la información a una hoja de cálculo', 'exportar'),
+    ('cómo agrego a un compañero', 'usuarios'),
+    ('me sale error 429', 'api'),
+    ('no carga nada, ¿se cayó?', 'caida'),
+    ('ya no quiero seguir pagando', 'baja'),
+]
+
+resultados = [(q, esperado, buscar(q, 3)) for q, esperado in CASOS]
+for k in (1, 3):
+    aciertos = sum(esperado in top[:k] for _, esperado, top in resultados)
+    print(f'recall@{k} = {aciertos / len(CASOS):.2f}')
+for q, esperado, top in resultados:
+    if top[0] != esperado:
+        print(f'  falla en 1º: "{q}" esperaba {esperado}, trajo {top}')</code></pre><p>Para comparar: <code>ollama pull nomic-embed-text</code> y luego <code>EMBEDDINGS=nomic-embed-text python evaluar.py</code>.</p></div></details><details class="sub"><summary>Resultado esperado</summary><div class="body"><table class="stack"><thead><tr><th>Modelo</th><th>recall@1</th><th>recall@3</th></tr></thead><tbody><tr><td>embeddinggemma</td><td>1.00</td><td>1.00</td></tr><tr><td>nomic-embed-text</td><td>0.25</td><td>0.62</td></tr></tbody></table><div class="tip"><b>Lección para contar:</b> el segundo rinde mucho peor con estos textos en español. El modelo se elige midiendo con tus datos. Ojo: 8 casos son muy pocos; un set real tiene decenas o cientos.</div></div></details><label class="done"><input type="checkbox" data-done="llm-3"><span>Lo hice y lo puedo explicar</span></label></div></details>
+<details><summary>Errores comunes y tips</summary><div class="body"><ul><li>Indexar con un modelo y consultar con otro: los vectores no son comparables.</li><li>Olvidar los prefijos que piden algunos modelos de embeddings.</li><li>Chunks enormes (mezclan temas) o diminutos (pierden contexto).</li><li>Copiar el umbral de otro modelo sin calibrarlo.</li><li>Confiar en una demo de tres preguntas.</li></ul></div></details>
+<details><summary>Cómo contarlo en la entrevista</summary><div class="body"><div class="say">"Armé un RAG pequeño con embeddings locales y lo medí con recall@k. Aprendí que el modelo de embeddings cambia mucho el resultado en español y que hay que evaluar búsqueda y respuesta por separado."</div><div class="tip"><b>Tip:</b> di "lo practiqué" solo después de hacer los ejercicios. Si no lo has usado en el trabajo, dilo.</div></div></details>
+</div></section>
+
+<section id="ms"><div class="wrap">
+<h2>5. Arquitectura de microservicios</h2>
+<p class="lead">Aviso: "Experience with microservices architecture".</p>
+<details><summary>Repaso: separar el servicio de IA</summary><div class="body"><pre><code>React -&gt; API Node (gateway) --HTTP--&gt; Servicio de IA (Python) -&gt; modelo
+                    \--cola--&gt; worker (tareas lentas)</code></pre><p>La IA va aparte porque escala distinto (GPU y memoria), usa otro lenguaje y cambia a otro ritmo.</p><div class="cols">
+<div><b>Síncrono (HTTP)</b><br>El usuario espera la respuesta.</div>
+<div><b>Asíncrono (cola)</b><br>Tareas lentas o masivas. Kafka, RabbitMQ, SQS.</div>
+</div>
+<ul><li><b>Timeout y reintentos</b> con backoff y jitter.</li><li><b>Circuit breaker</b>: tras varios fallos, deja de llamar un rato.</li><li><b>Idempotencia</b>: procesar dos veces no duplica el efecto.</li><li><b>Dead letter queue</b>: donde van los mensajes que siempre fallan.</li><li><b>Trazas</b>: un id que viaja entre servicios para seguir una request.</li></ul><div class="ana">Analogía: el circuit breaker es la llave térmica de tu casa. Corta antes de que se queme todo.</div></div></details>
+<details class="ex" data-ex="ms-1"><summary><span class="tag q">E</span>Gateway con reintentos y circuit breaker</summary><div class="body"><p>El servicio de Python clasifica tickets y puede fallar a propósito (<code>ok</code>, <code>caido</code>, <code>lento</code>). Escribe el gateway en Node: timeout de 1 s, 3 intentos, circuito abierto 10 s tras 3 requests fallidas y una respuesta degradada.</p><p class="file"><code>ia.py</code></p><pre><code># ia.py — servicio de IA (falla a propósito para practicar)
+# pip install fastapi uvicorn
+import asyncio, os
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+
+app = FastAPI()
+estado = {'modo': os.getenv('MODO', 'ok')}        # ok | caido | lento
+
+class Entrada(BaseModel):
+    texto: str
+
+@app.get('/health')
+def health():
+    return {'ok': True}
+
+@app.post('/modo/{modo}')
+def cambiar(modo: str):
+    estado['modo'] = modo
+    return estado
+
+@app.post('/clasificar')
+async def clasificar(e: Entrada):
+    if estado['modo'] == 'caido':
+        raise HTTPException(503, 'modelo no disponible')
+    if estado['modo'] == 'lento':
+        await asyncio.sleep(5)
+    cat = 'facturacion' if 'cobr' in e.texto.lower() else 'tecnico'
+    return {'categoria': cat}</code></pre><details class="sub"><summary>Pista</summary><div class="body"><p><code>AbortSignal.timeout</code> corta la espera. Guarda <code>fallos</code> y <code>abiertoHasta</code> en memoria. Al pasar los 10 s, la siguiente request hace de prueba.</p></div></details><details class="sub"><summary>Solución</summary><div class="body"><p class="file"><code>gateway.mjs</code></p><pre><code>// gateway.mjs — Node orquesta: timeout, reintentos y circuit breaker
+import http from 'node:http';
+
+const IA = process.env.IA_URL ?? 'http://localhost:8000';
+const circuito = { fallos: 0, abiertoHasta: 0 };
+const espera = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+async function llamarIA(texto) {
+  if (Date.now() &lt; circuito.abiertoHasta) throw new Error('circuito abierto');
+  for (let intento = 1; ; intento++) {
+    try {
+      const r = await fetch(`${IA}/clasificar`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ texto }),
+        signal: AbortSignal.timeout(1000),
+      });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      circuito.fallos = 0;
+      return await r.json();
+    } catch (e) {
+      if (intento === 3) {
+        if (++circuito.fallos &gt;= 3) circuito.abiertoHasta = Date.now() + 10_000;
+        throw e;
+      }
+      await espera(200 * 2 ** intento + Math.random() * 100);   // backoff con jitter
+    }
+  }
+}
+
+http.createServer(async (req, res) =&gt; {
+  const url = new URL(req.url, 'http://x');
+  if (url.pathname !== '/ticket') return res.writeHead(404).end();
+  const inicio = Date.now();
+  let cuerpo;
+  try {
+    cuerpo = await llamarIA(url.searchParams.get('texto') ?? '');
+  } catch (e) {
+    cuerpo = { categoria: 'sin_clasificar', degradado: true, motivo: e.message };
+  }
+  console.log(JSON.stringify({ ms: Date.now() - inicio, ...cuerpo }));
+  res.writeHead(200, { 'Content-Type': 'application/json' });
+  res.end(JSON.stringify(cuerpo));
+}).listen(3001, () =&gt; console.log('gateway en :3001'));</code></pre><pre><code>uvicorn ia:app --port 8000      # terminal 1
+node gateway.mjs                # terminal 2
+curl -X POST localhost:8000/modo/lento
+curl "localhost:3001/ticket?texto=me%20cobraron%20doble"   # repite 4 veces</code></pre></div></details><details class="sub"><summary>Resultado esperado</summary><div class="body"><p>Log del gateway: una respuesta normal tarda milisegundos; las lentas, unos 4 s; con el circuito abierto, casi 0 ms.</p><pre><code>{"ms":40,"categoria":"facturacion"}
+{"ms":4320,"categoria":"sin_clasificar","degradado":true,"motivo":"The operation was aborted due to timeout"}
+  ... 2 más iguales
+{"ms":1,"categoria":"sin_clasificar","degradado":true,"motivo":"circuito abierto"}</code></pre></div></details><label class="done"><input type="checkbox" data-done="ms-1"><span>Lo hice y lo puedo explicar</span></label></div></details>
+<details class="ex" data-ex="ms-2"><summary><span class="tag q">E</span>Levantar los dos servicios con Docker Compose</summary><div class="body"><p>Empaqueta cada servicio en su imagen. El gateway debe esperar a que la IA esté sana.</p><details class="sub"><summary>Pista</summary><div class="body"><p>Entre contenedores, <code>localhost</code> no sirve: usa el nombre del servicio. Mira <code>healthcheck</code> y <code>depends_on</code>.</p></div></details><details class="sub"><summary>Solución</summary><div class="body"><p class="file"><code>Dockerfile.ia</code></p><pre><code>FROM python:3.13-slim
+WORKDIR /app
+RUN pip install --no-cache-dir fastapi uvicorn
+COPY ia.py .
+CMD ["uvicorn", "ia:app", "--host", "0.0.0.0", "--port", "8000"]</code></pre><p class="file"><code>Dockerfile.gateway</code></p><pre><code>FROM node:22-alpine
+WORKDIR /app
+COPY gateway.mjs .
+CMD ["node", "gateway.mjs"]</code></pre><p class="file"><code>compose.yaml</code></p><pre><code>services:
+  ia:
+    build: { context: ., dockerfile: Dockerfile.ia }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      retries: 5
+  gateway:
+    build: { context: ., dockerfile: Dockerfile.gateway }
+    environment:
+      IA_URL: http://ia:8000      # entre contenedores se usa el nombre del servicio
+    ports: ["3001:3001"]
+    depends_on:
+      ia: { condition: service_healthy }</code></pre><div class="tip"><b>Nota:</b> estos tres archivos no se han ejecutado con Docker. Si algo falla, revisa <code>docker compose logs</code>.</div></div></details><details class="sub"><summary>Resultado esperado</summary><div class="body"><p><code>docker compose up --build</code> levanta <code>ia</code>, espera su healthcheck y arranca <code>gateway</code> en el puerto 3001.</p></div></details><label class="done"><input type="checkbox" data-done="ms-2"><span>Lo hice y lo puedo explicar</span></label></div></details>
+<details class="ex" data-ex="ms-3"><summary><span class="tag q">E</span>Procesar tickets con una cola</summary><div class="body"><p>Simula una cola: publicar dos veces el mismo mensaje no lo duplica, un fallo temporal se reintenta y tras 3 fallos el mensaje queda como <code>muerto</code>.</p><details class="sub"><summary>Pista</summary><div class="body"><p>Una tabla SQLite con <code>id</code> como clave primaria, <code>estado</code> e <code>intentos</code> alcanza para entender la idea.</p></div></details><details class="sub"><summary>Solución</summary><div class="body"><p class="file"><code>cola.py</code></p><pre><code># cola.py — una cola mínima sobre SQLite: reintentos y dead letter
+import sqlite3
+
+db = sqlite3.connect(':memory:')
+db.execute('''CREATE TABLE cola (id TEXT PRIMARY KEY, texto TEXT,
+              estado TEXT DEFAULT 'pendiente', intentos INTEGER DEFAULT 0)''')
+
+def publicar(id, texto):
+    # INSERT OR IGNORE: publicar dos veces el mismo mensaje no lo duplica
+    db.execute('INSERT OR IGNORE INTO cola (id, texto) VALUES (?, ?)', (id, texto))
+
+fallos_pendientes = {'t2': 1}                 # t2 falla una vez; t3 siempre
+
+def procesar(id, texto):
+    if id == 't3':
+        raise ValueError('texto ilegible')
+    if fallos_pendientes.get(id, 0):
+        fallos_pendientes[id] -= 1
+        raise TimeoutError('el modelo tardó demasiado')
+
+def worker(max_intentos=3):
+    while fila := db.execute("SELECT id, texto, intentos FROM cola WHERE estado='pendiente' "
+                             "ORDER BY intentos, rowid").fetchone():
+        id, texto, intentos = fila
+        try:
+            procesar(id, texto)
+            estado = 'listo'
+        except Exception as e:
+            estado = 'muerto' if intentos + 1 &gt;= max_intentos else 'pendiente'
+            print(f'{id} intento {intentos + 1} falló: {e}')
+        db.execute('UPDATE cola SET estado=?, intentos=? WHERE id=?', (estado, intentos + 1, id))
+
+publicar('t1', 'me cobraron doble')
+publicar('t1', 'me cobraron doble')
+publicar('t2', 'no puedo entrar')
+publicar('t3', '???')
+worker()
+for fila in db.execute('SELECT id, estado, intentos FROM cola ORDER BY id'):
+    print(*fila)</code></pre></div></details><details class="sub"><summary>Resultado esperado</summary><div class="body"><pre><code>t2 intento 1 falló: el modelo tardó demasiado
+t3 intento 1 falló: texto ilegible
+t3 intento 2 falló: texto ilegible
+t3 intento 3 falló: texto ilegible
+t1 listo 1
+t2 listo 2
+t3 muerto 3</code></pre></div></details><label class="done"><input type="checkbox" data-done="ms-3"><span>Lo hice y lo puedo explicar</span></label></div></details>
+<details><summary>Errores comunes y tips</summary><div class="body"><ul><li>Partir en microservicios antes de necesitarlo. Un monolito ordenado es una buena respuesta.</li><li>Reintentar operaciones no idempotentes, como un cobro.</li><li>Reintentar en cada capa: 3 × 3 × 3 son 27 llamadas.</li><li>No tener un id de traza para depurar.</li></ul></div></details>
+<details><summary>Cómo contarlo en la entrevista</summary><div class="body"><div class="say">"Separaría el servicio de IA porque escala y falla distinto. Node orquesta y Python hace la inferencia, con timeouts, reintentos, circuit breaker y colas para lo lento. Lo practiqué por mi cuenta; en el trabajo mi base es el backend en Node y las APIs REST."</div><div class="tip"><b>Tip:</b> di "lo practiqué" solo después de hacer los ejercicios. Si no lo has usado en el trabajo, dilo.</div></div></details>
+</div></section>
+
+<section id="plataforma"><div class="wrap">
+<h2>6. Plataformas de datos y analítica</h2>
+<p class="lead">Aviso: "Background working in data-intensive or analytics platforms".</p>
+<details><summary>Repaso: mover muchos datos sin romperlos</summary><div class="body"><div class="cols">
+<div><b>Batch</b><br>Cada hora o cada noche. Simple y barato.</div>
+<div><b>Streaming</b><br>Evento por evento, en segundos. Kafka, Spark Structured Streaming. Más complejo.</div>
+</div>
+<ul><li><b>Carga incremental</b>: solo lo nuevo o cambiado, usando una marca de agua.</li><li><b>Idempotencia</b>: correr el job dos veces da el mismo resultado. Se logra con upsert (<code>MERGE</code>).</li><li><b>Particiones</b>: dividir por fecha u otra columna para leer menos.</li><li><b>Formato columnar</b> (Parquet): lee solo las columnas que necesitas.</li><li><b>Orquestación</b>: Airflow o Databricks Jobs ordenan tareas, reintentan y avisan.</li></ul><div class="ana">Analogía: batch es el cartero que pasa una vez al día. Streaming es el chat.</div></div></details>
+<details class="ex" data-ex="plat-1"><summary><span class="tag q">E</span>Carga incremental idempotente</summary><div class="body"><p>El lunes llegan 2 ventas. El martes llegan otras 2: una nueva y una corrección. Carga ambos lotes, repite el martes y reenvía el lunes. El total no debe duplicarse.</p><details class="sub"><summary>Pista</summary><div class="body"><p>Guarda la fecha <code>actualizado</code>. Usa <code>ON CONFLICT … DO UPDATE</code> y actualiza solo si la fila que llega es más reciente.</p></div></details><details class="sub"><summary>Solución</summary><div class="body"><p class="file"><code>incremental.py</code></p><pre><code># incremental.py — correrlo dos veces debe dar lo mismo
+import duckdb
+
+con = duckdb.connect()
+con.sql('CREATE TABLE ventas (id INTEGER PRIMARY KEY, monto DECIMAL(10,2), actualizado TIMESTAMP)')
+
+def cargar(lote):
+    # La marca de agua es lo último que ya tengo; el upsert evita duplicados
+    marca = con.execute("SELECT coalesce(max(actualizado), TIMESTAMP '1970-01-01') FROM ventas").fetchall()[0][0]
+    nuevas = [f for f in lote if f[2] &gt;= marca.isoformat(sep=' ')]
+    for fila in nuevas:
+        con.execute('''INSERT INTO ventas VALUES (?, ?, ?)
+            ON CONFLICT (id) DO UPDATE SET monto = excluded.monto, actualizado = excluded.actualizado
+            WHERE excluded.actualizado &gt; ventas.actualizado''', fila)
+    total = con.execute('SELECT count(*), sum(monto) FROM ventas').fetchall()[0]
+    print(f'enviadas={len(lote)} procesadas={len(nuevas)} filas={total[0]} total={total[1]}')
+
+lunes  = [(1, 100, '2026-03-01 10:00:00'), (2, 50, '2026-03-01 11:00:00')]
+martes = [(2, 70, '2026-03-02 09:00:00'), (3, 30, '2026-03-02 09:30:00')]   # la 2 cambió
+
+cargar(lunes)
+cargar(martes)
+cargar(martes)          # reintento: nada cambia
+cargar(lunes)           # lote viejo: tampoco</code></pre><div class="tip"><b>Para pensar:</b> la marca de agua pierde datos que llegan muy tarde. En la práctica se deja un margen y el upsert absorbe los repetidos.</div></div></details><details class="sub"><summary>Resultado esperado</summary><div class="body"><pre><code>enviadas=2 procesadas=2 filas=2 total=150.00
+enviadas=2 procesadas=2 filas=3 total=200.00
+enviadas=2 procesadas=1 filas=3 total=200.00
+enviadas=2 procesadas=0 filas=3 total=200.00</code></pre></div></details><label class="done"><input type="checkbox" data-done="plat-1"><span>Lo hice y lo puedo explicar</span></label></div></details>
+<details class="ex" data-ex="plat-2"><summary><span class="tag q">E</span>Chequeos de calidad que frenan el pipeline</summary><div class="body"><p>Una tabla de ventas trae un id repetido, un cliente vacío, un monto negativo y una fecha futura. Escribe chequeos que los detecten y detengan el proceso con código de salida distinto de 0.</p><details class="sub"><summary>Pista</summary><div class="body"><p>Cada chequeo es una consulta que cuenta filas malas. Incluye uno para "no llegó ningún dato".</p></div></details><details class="sub"><summary>Solución</summary><div class="body"><p class="file"><code>calidad.py</code></p><pre><code># calidad.py — si un chequeo falla, los datos no pasan
+import sys
+import duckdb
+
+con = duckdb.connect()
+con.sql("""CREATE TABLE ventas AS SELECT * FROM (VALUES
+  (1, 'ana', 100.0, DATE '2026-03-01'),
+  (2, 'luis', -5.0, DATE '2026-03-02'),
+  (2, 'luis', 40.0, DATE '2026-03-02'),
+  (3, NULL,  60.0, DATE '2030-01-01')) t(id, cliente, monto, fecha)""")
+
+# Cada consulta cuenta filas MALAS: 0 es aprobado
+CHEQUEOS = {
+    'id único':          'SELECT count(*) - count(DISTINCT id) FROM ventas',
+    'cliente no nulo':   'SELECT count(*) FROM ventas WHERE cliente IS NULL',
+    'monto positivo':    'SELECT count(*) FROM ventas WHERE monto &lt;= 0',
+    'fecha no futura':   'SELECT count(*) FROM ventas WHERE fecha &gt; current_date',
+    'llegaron datos':    'SELECT CASE WHEN count(*) = 0 THEN 1 ELSE 0 END FROM ventas',
+}
+
+fallidos = 0
+for nombre, sql in CHEQUEOS.items():
+    malas = con.execute(sql).fetchall()[0][0]
+    fallidos += malas &gt; 0
+    print(f"{'OK   ' if malas == 0 else 'FALLA'} {nombre}: {malas}")
+if fallidos:
+    sys.exit(f'{fallidos} chequeos fallaron: no se publica a gold')</code></pre></div></details><details class="sub"><summary>Resultado esperado</summary><div class="body"><pre><code>FALLA id único: 1
+FALLA cliente no nulo: 1
+FALLA monto positivo: 1
+FALLA fecha no futura: 1
+OK    llegaron datos: 0
+4 chequeos fallaron: no se publica a gold</code></pre></div></details><label class="done"><input type="checkbox" data-done="plat-2"><span>Lo hice y lo puedo explicar</span></label></div></details>
+<details class="ex" data-ex="plat-3"><summary><span class="tag q">E</span>¿Batch o streaming? Decide y justifica</summary><div class="body"><p>Elige para cada caso y di por qué:</p><ol><li>Reporte de ventas que gerencia revisa cada mañana.</li><li>Bloquear una compra fraudulenta.</li><li>Reindexar los documentos de un RAG que cambian pocas veces al día.</li><li>Alertar si sube la tasa de error del asistente.</li></ol><details class="sub"><summary>Pista</summary><div class="body"><p>Pregunta clave: ¿cuánto cuesta enterarse tarde?</p></div></details><details class="sub"><summary>Solución</summary><div class="body"><ol><li><b>Batch</b> nocturno: nadie lo mira antes.</li><li><b>Streaming</b> o en línea: hay que decidir antes de cobrar.</li><li><b>Batch</b> frecuente, o por evento cuando cambia un documento.</li><li><b>Casi en tiempo real</b>: ventanas de 1 a 5 minutos bastan.</li></ol></div></details><details class="sub"><summary>Resultado esperado</summary><div class="body"><p>Vale cualquier respuesta que justifique latencia contra costo y complejidad.</p></div></details><label class="done"><input type="checkbox" data-done="plat-3"><span>Lo hice y lo puedo explicar</span></label></div></details>
+<details><summary>Errores comunes y tips</summary><div class="body"><ul><li>Usar streaming porque suena moderno.</li><li>Jobs que hacen <code>INSERT</code> sin upsert: un reintento duplica ventas.</li><li>Particionar por una columna con millones de valores.</li><li>Enterarte de datos malos por un usuario del dashboard.</li></ul></div></details>
+<details><summary>Cómo contarlo en la entrevista</summary><div class="body"><div class="say">"No vengo de una plataforma de datos, pero conozco lo que la hace confiable: cargas incrementales idempotentes, particiones y chequeos de calidad antes de publicar. Lo practiqué con DuckDB."</div><div class="tip"><b>Tip:</b> di "lo practiqué" solo después de hacer los ejercicios. Si no lo has usado en el trabajo, dilo.</div></div></details>
+</div></section>
+
+<section id="proyecto"><div class="wrap">
+<h2>Proyecto integrador: asistente de tickets de soporte</h2>
+<p class="lead">Une los seis temas. Constrúyelo paso a paso en una carpeta nueva y súbelo a tu GitHub como proyecto personal.</p>
+<details><summary>El plano</summary><div class="body"><pre><code>tickets.csv -&gt; datos.py -&gt; DuckDB (gold) -&gt; indice.py -&gt; indice.json
+                                                          |
+React &lt;-&gt; server.mjs (Node) &lt;-&gt; servicio.py (FastAPI) &lt;-&gt; rag.py &lt;-&gt; LLM
+                                      |
+                                registro.jsonl -&gt; monitor.py</code></pre><p>Orden: datos, índice, RAG, API, backend, interfaz, evals y monitoreo. No pases al siguiente paso sin probar el anterior.</p></div></details>
+<details class="ex" data-ex="proyecto"><summary><span class="tag q">E</span>Construir el asistente completo</summary><div class="body"><p>Requisitos:</p><ul><li>Solo se indexan tickets resueltos, sin duplicados.</li><li>Cita los tickets consultados.</li><li>Si no sabe, lo dice y no gasta una llamada al modelo.</li><li>La interfaz muestra carga, error y un voto útil o no útil.</li><li>Los evals fallan si el asistente inventa o calla.</li><li>Cada respuesta queda registrada con latencia, modelo y versión del prompt.</li></ul><details class="sub"><summary>Pista</summary><div class="body"><p>Guarda esto como <code>tickets.csv</code> y empieza por el paso 1. El umbral de similitud sale de mirar las puntuaciones de preguntas que sí y que no están.</p><p class="file"><code>tickets.csv</code></p><pre><code>id,estado,asunto,solucion
+101,resuelto,No puedo iniciar sesión,Usa Restablecer contraseña en Ajustes y Seguridad. El enlace vence en 30 minutos.
+102,resuelto,Me cobraron dos veces,Se revisa el cobro duplicado y se devuelve en 5 días hábiles.
+103,resuelto,La exportación a Excel falla,Reduce el rango de fechas. El máximo es 50000 filas por archivo.
+104,abierto,La app va lenta,
+105,resuelto,No llega el correo de invitación,Revisa spam. Solo un administrador puede reenviar la invitación desde Equipo.
+106,resuelto,Error 429 al usar la API,El límite es 100 solicitudes por minuto. Espera y reintenta con backoff.
+107,resuelto,Quiero cancelar mi plan,Ve a Cuenta y Plan. Conservas el acceso hasta el fin del ciclo.
+108,resuelto,Dónde descargo mi factura,En Cuenta y Facturación. Se emiten el día 1 de cada mes.
+108,resuelto,Dónde descargo mi factura,En Cuenta y Facturación. Se emiten el día 1 de cada mes.</code></pre></div></details><details class="sub"><summary>Solución</summary><div class="body"><p class="file"><code>datos.py</code></p><pre><code># datos.py — paso 1: de CSV crudo a una tabla gold confiable
+import duckdb
+
+con = duckdb.connect('soporte.duckdb')
+con.execute("CREATE OR REPLACE TABLE bronze AS SELECT * FROM read_csv('tickets.csv', all_varchar=true)")
+con.execute("""CREATE OR REPLACE TABLE gold AS
+  SELECT DISTINCT CAST(id AS INTEGER) AS id, trim(asunto) AS asunto, trim(solucion) AS solucion
+  FROM bronze
+  WHERE estado = 'resuelto' AND solucion IS NOT NULL""")
+
+total, unicos = con.execute('SELECT count(*), count(DISTINCT id) FROM gold').fetchall()[0]
+assert total == unicos and total &gt; 0, 'chequeo de calidad: ids duplicados o tabla vacía'
+print(f'gold: {total} tickets')</code></pre><p class="file"><code>comun.py</code></p><pre><code># comun.py — único lugar que habla con el modelo (API compatible con OpenAI)
+import json, os, urllib.request
+from math import sqrt
+
+URL = os.getenv('LLM_URL', 'http://localhost:11434/v1')      # Ollama por defecto
+KEY = os.getenv('LLM_API_KEY', 'ollama')
+MODELO = os.getenv('LLM_MODEL', 'qwen2.5:1.5b')
+EMBEDDINGS = os.getenv('EMBED_MODEL', 'embeddinggemma')
+PROMPT_VERSION = 'v1'
+
+def post(ruta, cuerpo):
+    req = urllib.request.Request(URL + ruta, json.dumps(cuerpo).encode(),
+          {'Content-Type': 'application/json', 'Authorization': f'Bearer {KEY}'})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return json.load(r)
+
+def embed(textos, consulta=False):
+    # Prefijos propios de embeddinggemma; con otro modelo, quítalos
+    if 'embeddinggemma' in EMBEDDINGS:
+        p = 'task: search result | query: ' if consulta else 'title: none | text: '
+        textos = [p + t for t in textos]
+    r = post('/embeddings', {'model': EMBEDDINGS, 'input': textos})
+    return [d['embedding'] for d in r['data']]
+
+def coseno(a, b):
+    return sum(x * y for x, y in zip(a, b)) / (sqrt(sum(x * x for x in a)) * sqrt(sum(y * y for y in b)))
+
+def generar(prompt):
+    r = post('/chat/completions', {'model': MODELO, 'temperature': 0,
+             'messages': [{'role': 'user', 'content': prompt}]})
+    return r['choices'][0]['message']['content'].strip()</code></pre><p class="file"><code>indice.py</code></p><pre><code># indice.py — paso 2: un embedding por ticket resuelto
+import json
+import duckdb
+from comun import EMBEDDINGS, embed
+
+filas = duckdb.connect('soporte.duckdb', read_only=True).execute(
+    'SELECT id, asunto, solucion FROM gold ORDER BY id').fetchall()
+vectores = embed([f'{a}. {s}' for _, a, s in filas])
+with open('indice.json', 'w') as f:
+    json.dump({'modelo': EMBEDDINGS,
+               'docs': [{'id': i, 'asunto': a, 'solucion': s, 'v': v}
+                        for (i, a, s), v in zip(filas, vectores)]}, f)
+print(f'indexados: {len(filas)}')</code></pre><p class="file"><code>rag.py</code></p><pre><code># rag.py — paso 3: buscar y responder
+import json
+from comun import EMBEDDINGS, coseno, embed, generar
+
+with open('indice.json') as f:
+    INDICE = json.load(f)
+assert INDICE['modelo'] == EMBEDDINGS, 'el índice se creó con otro modelo: corre indice.py'
+
+# Por debajo de este parecido no hay respuesta. Depende del modelo de embeddings:
+# se calibra con preguntas que sí y que no están en los tickets.
+UMBRAL = 0.25
+
+def buscar(pregunta, k=3):
+    q = embed([pregunta], consulta=True)[0]
+    puntuados = [(coseno(q, d['v']), d) for d in INDICE['docs']]
+    return sorted(puntuados, key=lambda p: -p[0])[:k]
+
+def responder(pregunta):
+    top = buscar(pregunta)
+    parecido, mejor = top[0]
+    if parecido &lt; UMBRAL:                       # decide el código, sin gastar en el LLM
+        return 'No lo sé. Crea un ticket y te responde una persona.', []
+    texto = generar('Eres el asistente de soporte. Explica al cliente en español, en una o dos '
+                    'frases, la solución del ticket. No agregues datos ni digas que algo ya se hizo.\n'
+                    f'Problema del cliente: {pregunta}\n'
+                    f"Solución del ticket: {mejor['solucion']}\nRespuesta:")
+    return texto, [d['id'] for _, d in top]</code></pre><p class="file"><code>servicio.py</code></p><pre><code># servicio.py — paso 4: la API de IA.  uvicorn servicio:app --port 8000
+import json, time, uuid
+from fastapi import FastAPI
+from pydantic import BaseModel, Field
+from comun import MODELO, PROMPT_VERSION
+from rag import responder
+
+app = FastAPI()
+
+class Pregunta(BaseModel):
+    pregunta: str = Field(min_length=3, max_length=500)     # limita abuso y costo
+
+class Voto(BaseModel):
+    id: str
+    util: bool
+
+def registrar(**datos):
+    with open('registro.jsonl', 'a') as f:
+        f.write(json.dumps(datos, ensure_ascii=False) + '\n')
+
+@app.post('/preguntar')
+def preguntar(p: Pregunta):
+    inicio = time.perf_counter()
+    texto, fuentes = responder(p.pregunta)
+    rid = uuid.uuid4().hex[:8]
+    registrar(tipo='respuesta', id=rid, ms=round((time.perf_counter() - inicio) * 1000),
+              modelo=MODELO, prompt=PROMPT_VERSION, fuentes=fuentes,
+              sin_respuesta=not fuentes)
+    return {'id': rid, 'respuesta': texto, 'fuentes': fuentes}
+
+@app.post('/voto')
+def voto(v: Voto):
+    registrar(tipo='voto', id=v.id, util=v.util)
+    return {'ok': True}</code></pre><p class="file"><code>server.mjs</code></p><pre><code>// server.mjs — paso 5: el backend que ve el navegador
+import http from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { extname, join, normalize } from 'node:path';
+
+const IA = process.env.IA_URL ?? 'http://localhost:8000';
+const WEB = join(import.meta.dirname, 'web', 'dist');
+const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
+
+http.createServer(async (req, res) =&gt; {
+  const ruta = new URL(req.url, 'http://x').pathname;
+
+  if (req.method === 'POST' &amp;&amp; (ruta === '/api/preguntar' || ruta === '/api/voto')) {
+    let cuerpo = '';
+    for await (const c of req) {
+      cuerpo += c;
+      if (cuerpo.length &gt; 10_000) return res.writeHead(413).end();
+    }
+    try {
+      const r = await fetch(IA + ruta.replace('/api', ''), {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: cuerpo, signal: AbortSignal.timeout(60_000),
+      });
+      res.writeHead(r.status, { 'Content-Type': 'application/json' });
+      return res.end(await r.text());
+    } catch {
+      res.writeHead(503, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ error: 'El asistente no está disponible. Crea un ticket.' }));
+    }
+  }
+
+  const archivo = join(WEB, normalize(ruta === '/' ? '/index.html' : ruta));
+  try {
+    const datos = await readFile(archivo);
+    res.writeHead(200, { 'Content-Type': TIPOS[extname(archivo)] ?? 'application/octet-stream' });
+    res.end(datos);
+  } catch {
+    res.writeHead(404).end('No encontrado. ¿Corriste "npm run build" en web/?');
+  }
+}).listen(3000, () =&gt; console.log('http://localhost:3000'));</code></pre><p class="file"><code>web/package.json</code></p><pre><code>{
+  "name": "soporte-web",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "vite build" },
+  "dependencies": { "react": "^19", "react-dom": "^19" },
+  "devDependencies": { "vite": "^8" }
+}</code></pre><p class="file"><code>web/index.html</code></p><pre><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;&lt;title&gt;Asistente de soporte&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;&lt;div id="root"&gt;&lt;/div&gt;&lt;script type="module" src="/src/App.jsx"&gt;&lt;/script&gt;&lt;/body&gt;
+&lt;/html&gt;</code></pre><p class="file"><code>web/src/App.jsx</code></p><pre><code>// web/src/App.jsx — paso 6: la interfaz
+import { useState } from 'react';
+import { createRoot } from 'react-dom/client';
+
+async function api(ruta, cuerpo) {
+  const r = await fetch(ruta, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) });
+  const json = await r.json();
+  if (!r.ok) throw new Error(json.error ?? 'Revisa tu pregunta e intenta de nuevo.');
+  return json;
+}
+
+function App() {
+  const [pregunta, setPregunta] = useState('');
+  const [estado, setEstado] = useState({ fase: 'inicio' });
+
+  async function enviar(e) {
+    e.preventDefault();
+    setEstado({ fase: 'cargando' });
+    try {
+      setEstado({ fase: 'lista', ...(await api('/api/preguntar', { pregunta })) });
+    } catch (err) {
+      setEstado({ fase: 'error', mensaje: err.message });
+    }
+  }
+
+  async function votar(util) {
+    await api('/api/voto', { id: estado.id, util });
+    setEstado({ ...estado, votado: true });
+  }
+
+  return (
+    &lt;main style={{ maxWidth: 600, margin: '40px auto', padding: 16, fontFamily: 'system-ui' }}&gt;
+      &lt;h1&gt;Asistente de soporte&lt;/h1&gt;
+      &lt;form onSubmit={enviar}&gt;
+        &lt;input value={pregunta} onChange={(e) =&gt; setPregunta(e.target.value)} required minLength={3}
+               maxLength={500} aria-label="Pregunta" style={{ width: '75%', padding: 8 }} /&gt;
+        &lt;button disabled={estado.fase === 'cargando'} style={{ padding: 8, marginLeft: 8 }}&gt;Preguntar&lt;/button&gt;
+      &lt;/form&gt;
+      &lt;div aria-live="polite"&gt;
+        {estado.fase === 'cargando' &amp;&amp; &lt;p&gt;Buscando en los tickets…&lt;/p&gt;}
+        {estado.fase === 'error' &amp;&amp; &lt;p role="alert"&gt;{estado.mensaje}&lt;/p&gt;}
+        {estado.fase === 'lista' &amp;&amp; (
+          &lt;&gt;
+            &lt;p&gt;{estado.respuesta}&lt;/p&gt;
+            &lt;small&gt;Tickets consultados: {estado.fuentes.join(', ') || 'ninguno'}. Respuesta automática: verifica antes de actuar.&lt;/small&gt;
+            &lt;p&gt;{estado.votado ? 'Gracias' : &lt;&gt;&lt;button onClick={() =&gt; votar(true)}&gt;Útil&lt;/button&gt; &lt;button onClick={() =&gt; votar(false)}&gt;No útil&lt;/button&gt;&lt;/&gt;}&lt;/p&gt;
+          &lt;/&gt;
+        )}
+      &lt;/div&gt;
+    &lt;/main&gt;
+  );
+}
+
+createRoot(document.getElementById('root')).render(&lt;App /&gt;);</code></pre><p class="file"><code>evals.py</code></p><pre><code># evals.py — paso 7: si la calidad baja del umbral, falla (úsalo en CI)
+import sys
+from rag import buscar, responder
+
+CASOS = [   # (pregunta, ticket esperado; None = no debe saberlo)
+    ('olvidé mi clave', 101), ('me descontaron doble', 102), ('no puedo bajar el excel', 103),
+    ('mi compañero no recibió la invitación', 105), ('la api me rechaza por demasiadas llamadas', 106),
+    ('quiero dar de baja la suscripción', 107), ('necesito el comprobante de pago', 108),
+    ('¿tienen oficina en Lima?', None), ('¿venden laptops?', None),
+]
+
+con_fuente = [(q, i) for q, i in CASOS if i]
+recall = sum(i in [d['id'] for _, d in buscar(q)] for q, i in con_fuente) / len(con_fuente)
+# Fallo en los dos sentidos: inventar, y callar cuando sí había respuesta
+inventa = [q for q, i in CASOS if i is None and responder(q)[1]]
+calla = [q for q, i in CASOS if i and not responder(q)[1]]
+print(f'recall@3 = {recall:.2f}   inventadas = {len(inventa)}   sin responder = {len(calla)}')
+if recall &lt; 0.85 or inventa or calla:
+    sys.exit('evals fallaron')</code></pre><p class="file"><code>monitor.py</code></p><pre><code># monitor.py — paso 8: qué está pasando en producción
+import json
+from math import ceil
+
+with open('registro.jsonl') as f:
+    eventos = [json.loads(l) for l in f]
+resp = [e for e in eventos if e['tipo'] == 'respuesta']
+votos = [e for e in eventos if e['tipo'] == 'voto']
+ms = sorted(e['ms'] for e in resp)
+
+print(f"respuestas:       {len(resp)}")
+if resp:
+    print(f"latencia p95:     {ms[ceil(0.95 * len(ms)) - 1]} ms")
+    print(f"sin respuesta:    {sum(e['sin_respuesta'] for e in resp) / len(resp):.0%}")
+if votos:
+    print(f"votos negativos:  {sum(not v['util'] for v in votos) / len(votos):.0%}")</code></pre><pre><code>python datos.py &amp;&amp; python indice.py &amp;&amp; python evals.py
+(cd web &amp;&amp; npm install &amp;&amp; npm run build)
+uvicorn servicio:app --port 8000     # terminal 1
+node server.mjs                      # terminal 2: http://localhost:3000</code></pre><div class="tip"><b>Otro proveedor:</b> <code>comun.py</code> usa una API compatible con OpenAI. Cambia <code>LLM_URL</code>, <code>LLM_API_KEY</code>, <code>LLM_MODEL</code> y <code>EMBED_MODEL</code> con variables de entorno. Si cambias embeddings, reindexa y recalibra el umbral. Con un servicio externo tus datos salen de tu máquina.</div></div></details><details class="sub"><summary>Resultado esperado</summary><div class="body"><pre><code>gold: 7 tickets
+indexados: 7
+recall@3 = 1.00   inventadas = 0   sin responder = 0</code></pre><p>En el navegador, "me cobraron doble" cita el ticket 102. "Receta de ceviche" responde que no lo sabe.</p></div></details><label class="done"><input type="checkbox" data-done="proyecto"><span>Lo hice y lo puedo explicar</span></label></div></details>
+<details><summary>Retos para seguir (y para contar)</summary><div class="body"><ul><li><b>Fidelidad:</b> con "me cobraron doble" el modelo pequeño puede decir que la devolución <i>ya se hizo</i>. Los evals actuales no lo detectan. Agrega un caso que lo atrape y corrígelo con otro prompt u otro modelo.</li><li><b>Casos límite:</b> prueba "¿tienen app para iPhone?" y ajusta el umbral con más ejemplos.</li><li><b>CI:</b> corre los evals en cada cambio de prompt.</li><li><b>Contenedores:</b> escribe el Compose para los tres servicios.</li><li><b>Seguridad:</b> agrega autenticación y rate limit antes de exponerlo.</li></ul></div></details>
+<details><summary>Cómo contarlo en la entrevista</summary><div class="body"><div class="say">"Como proyecto personal armé un asistente sobre tickets: limpieza de datos, RAG, servicio en Python, backend en Node, interfaz en React, evals y monitoreo. Encontré que el modelo podía afirmar cosas que no habían pasado, y que recuperar bien no basta: hay que evaluar la respuesta."</div><div class="tip"><b>Tip:</b> di "lo practiqué" solo después de hacer los ejercicios. Si no lo has usado en el trabajo, dilo.</div></div></details>
+</div></section>
+
+<section id="simulacro"><div class="wrap">
+<h2>Simulacro</h2>
+<p class="lead">Responde en voz alta antes de abrir. Apunta a 60 segundos por pregunta.</p>
+<details><summary><span class="tag q">P</span>El asistente empezó a responder peor. ¿Qué haces?</summary><div class="body"><details class="sub"><summary>Ver una respuesta</summary><div class="body"><div class="say">"Primero veo qué cambió: modelo, prompt, datos o índice. Reviso logs y trazas, y separo retrieval de generación con los evals. Si urge, vuelvo a la versión anterior y después investigo."</div></div></details></div></details>
+<details><summary><span class="tag q">P</span>¿Cómo bajas el costo de una funcionalidad con LLM?</summary><div class="body"><details class="sub"><summary>Ver una respuesta</summary><div class="body"><div class="say">"Mido tokens por request. Luego: no llamar cuando no hace falta, caché, contexto más corto, un modelo chico para tareas simples y límites por usuario. Verifico con evals que la calidad no baje."</div></div></details></div></details>
+<details><summary><span class="tag q">P</span>¿Cómo harías un despliegue seguro de un modelo nuevo?</summary><div class="body"><details class="sub"><summary>Ver una respuesta</summary><div class="body"><div class="say">"Lo registro como nueva versión, corro evals, lo pruebo en shadow o canary detrás de un flag y comparo métricas. El rollback es volver a mover el alias."</div></div></details></div></details>
+<details><summary><span class="tag q">P</span>Diseña un buscador de documentos internos con IA.</summary><div class="body"><details class="sub"><summary>Ver una respuesta</summary><div class="body"><div class="say">"Ingesta incremental, chunks, embeddings e índice vectorial. Los permisos se filtran en la búsqueda, para que nadie reciba fragmentos que no puede ver. Luego el LLM responde con citas. Mido recall y fidelidad, y monitoreo latencia y costo."</div></div></details></div></details>
+<details><summary><span class="tag q">P</span>¿Qué harías si un job nocturno duplicó ventas?</summary><div class="body"><details class="sub"><summary>Ver una respuesta</summary><div class="body"><div class="say">"Freno la publicación, corrijo desde bronze o una versión anterior de la tabla, y hago la carga idempotente con upsert. Agrego un chequeo de ids únicos para que no vuelva a llegar a gold."</div></div></details></div></details>
+<details><summary><span class="tag q">P</span>¿Qué experiencia real tienes con todo esto?</summary><div class="body"><details class="sub"><summary>Ver una respuesta</summary><div class="body"><div class="say">"En el trabajo: full stack con React y Node, y una migración de XSLT a React 19 con un agente de IA guiado por specs. Databricks, MLOps y RAG los he estudiado y practicado por mi cuenta, no en producción."</div></div></details></div></details>
+</div></section>
+
+<footer><div class="wrap">Los datos y la empresa de los ejercicios son ficticios. Un proyecto de práctica es personal: preséntalo como tal.</div></footer>
+
+<script>
+{
+const all=[...document.querySelectorAll('details')];
+const main=all.filter(d=>!d.classList.contains('sub'));
+// "Abrir todo" deja cerradas las pistas y soluciones para no arruinar el ejercicio
+document.getElementById('openAll').onclick=()=>main.forEach(d=>d.open=true);
+document.getElementById('closeAll').onclick=()=>all.forEach(d=>d.open=false);
+
+const secs=[...document.querySelectorAll('section')];
+document.getElementById('q').addEventListener('input',e=>{
+ const q=e.target.value.trim().toLowerCase();
+ main.forEach(d=>{const hit=!q||d.textContent.toLowerCase().includes(q);d.classList.toggle('hide',!hit);if(q)d.open=hit});
+ secs.forEach(s=>s.classList.toggle('hide',!!q&&!s.textContent.toLowerCase().includes(q)));
+});
+
+let saved={};try{saved=JSON.parse(localStorage.getItem('ck-practica')||'{}')||{}}catch(e){}
+const boxes=[...document.querySelectorAll('[data-done]')];
+const pintar=()=>{
+ let n=0;
+ boxes.forEach(b=>{b.checked=!!saved[b.dataset.done];n+=b.checked;b.closest('.ex').classList.toggle('hecho',b.checked)});
+ document.getElementById('progreso').textContent=`Progreso: ${n} de ${boxes.length} ejercicios`;
+};
+boxes.forEach(b=>b.addEventListener('change',()=>{saved[b.dataset.done]=b.checked;try{localStorage.setItem('ck-practica',JSON.stringify(saved))}catch(e){}pintar()}));
+pintar();
+}
+</script>
+</body>
+</html>

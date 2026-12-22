@@ -4,9 +4,20 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A single self-contained static page, `index.html`: a Spanish-language (`lang="es"`) study guide for an AI Engineer interview, covering HR answers, a STAR story, ML, LLMs and RAG, MLOps, data, APIs, cloud, a glossary and a checklist. There is no build step, package manager, linter or test suite. To preview it, open the file in a browser or serve the folder with `python3 -m http.server`.
+Two self-contained static pages in Spanish (`lang="es"`) to prepare an AI Engineer interview:
 
-All CSS and JS are inline. The only external dependency is Google Fonts (Space Grotesk, Inter).
+- `index.html`: what to **say**. Priority topics from the job description (first section), HR answers, a STAR story, ML, LLMs and RAG, MLOps, data, APIs, cloud, a glossary and a checklist.
+- `practica.html`: how to **do** it. One module per priority topic with a technical review and exercises (hint, solution, expected result), an integrator project and a mock interview.
+
+There is no build step, package manager, linter or test suite. To preview, open a file in a browser or serve the folder with `python3 -m http.server`. All CSS and JS are inline; the only external dependency is Google Fonts.
+
+The base CSS and the `<head>` MutationObserver are duplicated in both pages, so apply style changes to both. The six priority topics link between pages by section id (`#prod`, `#datos`, `#mlops`, `#llm`, `#ms`, `#plataforma`).
+
+## Structure of practica.html
+
+- Each exercise is `<details class="ex" data-ex="ID">` with `.sub` details for hint, solution and expected result, plus a `<input data-done="ID">` checkbox. Progress is saved in `localStorage` under `ck-practica`, keyed by ID, so never rename an existing ID.
+- "Abrir todo" skips `.sub` details so solutions stay hidden.
+- Code blocks are HTML-escaped copies of working programs. If you change one, run it again and update its expected result. `databricks.py` and the Docker files have never been executed, and the page says so.
 
 ## Structure of index.html
 
@@ -30,4 +41,5 @@ All CSS and JS are inline. The only external dependency is Google Fonts (Space G
 
 - Write in Spanish, in the second person ("tú"), in short plain sentences. Each topic tends to follow this pattern: concept in one line, then an analogy, the likely question, a model answer and a tip.
 - The model answers are written for the candidate's profile: full stack, React and Node, with an XSLT → React 19 migration done using an AI agent. Keep new answers consistent with that story.
+- The candidate has no work experience with production AI features, Databricks/BI, MLOps, LLM apps, microservices or data platforms. Never write an answer that claims it; use honesty + concept + bridge + plan.
 - The `<meta name="claude:search">` description summarizes the page. Update it if the scope changes.
